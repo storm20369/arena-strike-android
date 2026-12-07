@@ -189,7 +189,7 @@ if(pr.sh&&seenShot[p.peer]!==pr.sh.id){seenShot[p.peer]=pr.sh.id;gunSound(1,Math
 if(pr.died&&seenDied[p.peer]!==pr.died.id){seenDied[p.peer]=pr.died.id;if(pr.died.by===myPeer)addKill()}})}
 /* ===== أونلاين: اتصال مباشر بين اللاعبين (WebRTC عبر PeerJS ببروكر مجاني، بدون حساب ولا دفع) ===== */
 const CODE_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',PEER_PREFIX='arenastrike-',MAXP=6;
-const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
 function randCode(n){const a=new Uint8Array(n);if(crypto.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<n;i++)a[i]=Math.random()*256|0;let s='';for(let i=0;i<n;i++)s+=CODE_CHARS[a[i]%CODE_CHARS.length];return s}
 let pendingP={};
 const net={peer:null,host:false,me:null,live:false,code:'',name:'',conns:{},remotes:{},cb:null,myPres:{x:0,z:30,yaw:0,k:0,tg:30},
