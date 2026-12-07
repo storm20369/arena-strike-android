@@ -10,7 +10,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#060b14;color:#eaf2ff;
   font-family:system-ui,-apple-system,"Noto Sans Arabic","Segoe UI",Roboto,sans-serif;
   user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
   touch-action:none;overscroll-behavior:none;-webkit-touch-callout:none}
-canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;z-index:10}
 .screen.on{display:flex}
 .pnl{background:linear-gradient(180deg,#12233a,#0a1524);border:1px solid #27456b;border-radius:14px;
@@ -115,7 +115,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:0;z-index:6;display:none;pointer-events:none}
 #hud.on{display:block}
-#hud .pe{pointer-events:auto}
+#hud .pe,#joy,#rightPad .rbtn{pointer-events:auto}
 #hPause{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px));
   width:clamp(30px,4.6vmin,42px);height:clamp(30px,4.6vmin,42px);border-radius:11px;background:#0b1626cc;
   border:1px solid #3a608c;color:#fff;display:flex;align-items:center;justify-content:center}
@@ -262,7 +262,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
       <img class="ic-img" alt="" alt="">
       <div class="veil"></div>
       <div id="logo"><div id="logoT">ARENA STRIKE</div><div id="logoS" data-t="tag">معركة البقاء</div></div>
-      <div id="artFoot"><span id="verTxt">v1.3</span><span id="artFootTxt"></span></div>
+      <div id="artFoot"><span id="verTxt">v1.4</span><span id="artFootTxt"></span></div>
     </div>
   </div>
   <div id="bottom">
@@ -950,21 +950,39 @@ addEventListener('keydown',function(e){keys[e.code]=true;if(e.code==='KeyR')relo
   if(e.code==='Escape'&&running){paused?resumeGame():pauseGame()}});
 addEventListener('keyup',function(e){keys[e.code]=false});
 const joy=$('joy'),knob=$('knob');
-function jm(e){
+const HAS_PE=!!window.PointerEvent;
+function jmAt(cx,cy){
   const r=joy.getBoundingClientRect(),rad=r.width/2;
-  let x=(e.clientX-r.left-rad)/rad,y=(e.clientY-r.top-rad)/rad;
+  let x=(cx-r.left-rad)/rad,y=(cy-r.top-rad)/rad;
   const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}
   jx=x;jy=y;knob.style.transform='translate('+(x*rad*.62)+'px,'+(y*rad*.62)+'px)';
 }
-joy.addEventListener('pointerdown',function(e){joyId=e.pointerId;try{joy.setPointerCapture(e.pointerId)}catch(x){}jm(e)});
-joy.addEventListener('pointermove',function(e){if(e.pointerId===joyId)jm(e)});
-function ju(e){if(e.pointerId===joyId){joyId=null;jx=jy=0;knob.style.transform=''}}
-joy.addEventListener('pointerup',ju);joy.addEventListener('pointercancel',ju);
-const fb=$('btnFire');
-fb.addEventListener('pointerdown',function(e){e.preventDefault();firing=true;try{fb.setPointerCapture(e.pointerId)}catch(x){}});
-['pointerup','pointercancel','pointerleave'].forEach(function(t){fb.addEventListener(t,function(){firing=false})});
-$('btnJump').addEventListener('pointerdown',function(e){e.preventDefault();jump()});
-$('btnReload').addEventListener('pointerdown',function(e){e.preventDefault();reload()});
+function joyEnd(){joyId=null;jx=jy=0;knob.style.transform=''}
+if(HAS_PE){
+  joy.addEventListener('pointerdown',function(e){e.preventDefault();joyId=e.pointerId;try{joy.setPointerCapture(e.pointerId)}catch(x){}jmAt(e.clientX,e.clientY)},{passive:false});
+  joy.addEventListener('pointermove',function(e){if(e.pointerId===joyId){e.preventDefault();jmAt(e.clientX,e.clientY)}},{passive:false});
+  ['pointerup','pointercancel'].forEach(function(t){joy.addEventListener(t,function(e){if(e.pointerId===joyId)joyEnd()})});
+}else{
+  joy.addEventListener('touchstart',function(e){e.preventDefault();const t=e.changedTouches[0];joyId=t.identifier;jmAt(t.clientX,t.clientY)},{passive:false});
+  joy.addEventListener('touchmove',function(e){for(let i=0;i<e.changedTouches.length;i++){const t=e.changedTouches[i];if(t.identifier===joyId){e.preventDefault();jmAt(t.clientX,t.clientY)}}},{passive:false});
+  ['touchend','touchcancel'].forEach(function(t){joy.addEventListener(t,function(e){for(let i=0;i<e.changedTouches.length;i++){if(e.changedTouches[i].identifier===joyId)joyEnd()}})});
+  joy.addEventListener('mousedown',function(e){e.preventDefault();joyId='m';jmAt(e.clientX,e.clientY)});
+  addEventListener('mousemove',function(e){if(joyId==='m')jmAt(e.clientX,e.clientY)});
+  addEventListener('mouseup',function(){if(joyId==='m')joyEnd()});
+}
+function bindPress(el,down,up){
+  if(HAS_PE){
+    el.addEventListener('pointerdown',function(e){e.preventDefault();if(el.setPointerCapture){try{el.setPointerCapture(e.pointerId)}catch(x){}}down(e)},{passive:false});
+    if(up)['pointerup','pointercancel','pointerleave'].forEach(function(t){el.addEventListener(t,function(){up()})});
+  }else{
+    el.addEventListener('touchstart',function(e){e.preventDefault();down(e.changedTouches[0])},{passive:false});
+    el.addEventListener('mousedown',function(e){e.preventDefault();down(e)});
+    if(up)['touchend','touchcancel','mouseup','mouseleave'].forEach(function(t){el.addEventListener(t,function(){up()})});
+  }
+}
+bindPress($('btnFire'),function(){firing=true},function(){firing=false});
+bindPress($('btnJump'),function(){jump()});
+bindPress($('btnReload'),function(){reload()});
 const cv=R.domElement;
 cv.addEventListener('pointerdown',function(e){
   if(intro){intro=null;selfCh.g.visible=false;selfLbl.sp.visible=false;return}
