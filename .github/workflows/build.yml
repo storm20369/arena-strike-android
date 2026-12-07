@@ -90,11 +90,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          NOTES="Arena Strike 1.3
-- New look: main menu with the player card, coins and gems, gold play button and side/bottom menus.
-- In-game HUD: health bar, round timer, ammo counter, radar, joystick, fire/jump/reload and a pause button.
-- New screens: shop with categories, upgrade with stat bars, settings, help, daily missions, achievements and leaderboard.
-- Every player types a name. It shows above your character, in the HUD, and above every other player in the room.
-- Online rooms and the room-code badge work as before, now with player names.
-Signed with the same keystore, so it installs over 1.2."
-          gh release create v1.3 out/arena-strike-v1.3.apk --repo "${{ github.repository }}" --title "Arena Strike 1.3" --notes "$NOTES" || gh release upload v1.3 out/arena-strike-v1.3.apk --repo "${{ github.repository }}" --clobber
+          cat > notes.txt <<'N'
+          Arena Strike 1.3
+          - New look: main menu with the player card, coins and gems, gold play button and side/bottom menus.
+          - In-game HUD: health bar, round timer, ammo counter, radar, joystick, fire/jump/reload and a pause button.
+          - New screens: shop with categories, upgrade with stat bars, settings, help, daily missions, achievements and leaderboard.
+          - Every player types a name. It shows above your character, in the HUD, and above every other player in the room.
+          - Online rooms and the room-code badge work as before, now with player names.
+          Signed with the same keystore, so it installs over 1.2.
+          N
+          gh release create v1.3 out/arena-strike-v1.3.apk --repo "${{ github.repository }}" --title "Arena Strike 1.3" --notes-file notes.txt || gh release upload v1.3 out/arena-strike-v1.3.apk --repo "${{ github.repository }}" --clobber
