@@ -1,0 +1,22 @@
+name: Publish APK release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK artifact from the build run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run download 47802236699 --repo "${{ github.repository }}" -n arena-strike-apk -D out
+          ls -l out
+      - name: Create release v1.0 with APK asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mv out/app-debug.apk out/arena-strike-app-debug.apk
+          gh release create v1.0 out/arena-strike-app-debug.apk --repo "${{ github.repository }}" --title "Arena Strike v1.0" --notes "Arena Strike debug APK build"
