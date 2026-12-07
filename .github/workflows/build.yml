@@ -1,9 +1,16 @@
 name: Build APK
 on:
-  push:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  AS_KEYSTORE: ${{ github.workspace }}/as-release.jks
+  AS_STORE_PASS: arenastrike2026
+  AS_KEY_ALIAS: arenastrike
+  AS_KEY_PASS: arenastrike2026
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,15 +34,58 @@ jobs:
         run: |
           base64 -d icon/arena-icon.b64 > "$RUNNER_TEMP/arena-icon.png"
           python3 tools/make_icons.py "$RUNNER_TEMP/arena-icon.png" android/app/src/main/res
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Restore the signing keystore
+        run: |
+          base64 -d as-release.jks.b64 > "$AS_KEYSTORE"
+          keytool -list -v -keystore "$AS_KEYSTORE" -storepass "$AS_STORE_PASS" | grep -E 'SHA256:|Owner:'
+      - name: Set version 1.2 and release signing (fixed keystore in repo)
+        run: |
+          python3 - <<'PY'
+          import io, re
+          p = 'android/app/build.gradle'
+          s = io.open(p, encoding='utf-8').read()
+          s = re.sub(r'versionCode\s+\d+', 'versionCode 3', s, count=1)
+          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.2"', s, count=1)
+          sign = '''    signingConfigs {
+              release {
+                  storeFile file(System.getenv("AS_KEYSTORE"))
+                  storePassword System.getenv("AS_STORE_PASS")
+                  keyAlias System.getenv("AS_KEY_ALIAS")
+                  keyPassword System.getenv("AS_KEY_PASS")
+              }
+          }
+'''
+          i = s.index('android {') + len('android {')
+          s = s[:i] + '\n' + sign + s[i:]
+          s = s.replace('buildTypes {', 'buildTypes {\n        release { signingConfig signingConfigs.release }', 1)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print(s[:1600])
+          PY
+      - name: Build signed release APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+      - name: Verify versionCode, signature, size, hashes
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "== build-tools: $BT"
+          echo "== version metadata"
+          cat android/app/build/outputs/apk/release/output-metadata.json
+          echo "== apksigner verify --print-certs"
+          "$BT/apksigner" verify --verbose --print-certs "$APK"
+          echo "== size"; stat -c '%s bytes' "$APK"
+          echo "== md5"; md5sum "$APK"
+          echo "== sha256"; sha256sum "$APK"
+          echo "== expected signer (from committed keystore)"
+          keytool -list -v -keystore "$AS_KEYSTORE" -storepass "$AS_STORE_PASS" | grep -E 'SHA256:|Owner:'
+          mkdir -p out
+          cp "$APK" out/arena-strike-v1.2.apk
       - uses: actions/upload-artifact@v4
         with:
           name: arena-strike-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-      - name: Publish release v1.1
+          path: android/app/build/outputs/apk/release/app-release.apk
+      - name: Publish release v1.2
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p out
-          cp android/app/build/outputs/apk/debug/app-debug.apk out/arena-strike-app-debug.apk
-          gh release create v1.1 out/arena-strike-app-debug.apk --repo "${{ github.repository }}" --title "Arena Strike 1.1" --notes "Arena Strike debug APK with the new launcher icon." || gh release upload v1.1 out/arena-strike-app-debug.apk --repo "${{ github.repository }}" --clobber
+          NOTES="Arena Strike 1.2 — أونلاين: اعمل روم باسم، هيظهر كود فوق في النص، وصاحبك يكتب الكود ويضغط انضمام. Signed APK with a fixed keystore, so it installs over v1.1."
+          gh release create v1.2 out/arena-strike-v1.2.apk --repo "${{ github.repository }}" --title "Arena Strike 1.2" --notes "$NOTES" || gh release upload v1.2 out/arena-strike-v1.2.apk --repo "${{ github.repository }}" --clobber
