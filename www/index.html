@@ -16,7 +16,7 @@ canvas{display:block;width:100%;height:100%}
 #fire{position:fixed;right:24px;bottom:calc(40px + env(safe-area-inset-bottom,0px));width:84px;height:84px;border-radius:50%;background:#ef4444aa;border:3px solid #fff8;color:#fff;font:700 15px system-ui;touch-action:none}
 #jump{position:fixed;right:34px;bottom:calc(138px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border-radius:50%;background:#f59e0baa;border:2px solid #fff8;color:#fff;font:700 14px system-ui;touch-action:none}
 #rl{position:fixed;right:122px;bottom:calc(30px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:#3b82f6aa;border:2px solid #fff8;color:#fff;font:700 11px system-ui;touch-action:none}
-#shopb{position:fixed;z-index:6;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:10px;border:0;background:#f59e0b;color:#222;font:700 14px system-ui}
+#shopb{position:fixed;z-index:6;top:calc(58px + env(safe-area-inset-top,0px));right:12px;padding:6px 14px;border-radius:10px;border:0;background:#f59e0b;color:#222;font:700 14px system-ui}
 #shop{position:fixed;z-index:7;inset:0;background:#000e;display:none;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px}
 #sl{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;touch-action:pan-y}
 #menu{overflow-y:auto}#menu>*{flex-shrink:0}#menu>:first-child{margin-top:auto}#menu>:last-child{margin-bottom:auto}
@@ -25,14 +25,22 @@ canvas{display:block;width:100%;height:100%}
 #hit{position:fixed;inset:0;background:radial-gradient(transparent 50%,#f00a);opacity:0;pointer-events:none;transition:opacity .3s}
 #menu{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#1b2a3acc,#05080cee);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
 #go{padding:14px 40px;font:700 20px system-ui;border:0;border-radius:12px;background:#22c55e;color:#04210f}
+#rb{position:fixed;z-index:9;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:none;align-items:center;gap:7px;padding:4px 10px;border-radius:10px;background:#000000b8;border:1px solid #ffffff38;font:700 12px system-ui;white-space:nowrap}
+#rbc{font:800 14px ui-monospace,SFMono-Regular,monospace;letter-spacing:2px;color:#7dd3fc;cursor:pointer}
+#rbcnt{opacity:.75;font-weight:600;font-size:11px}
+#rx{border:0;background:#ffffff26;color:#fff;border-radius:6px;font:700 11px system-ui;padding:2px 7px}
+#toast{position:fixed;z-index:20;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111827ee;border:1px solid #ffffff33;border-radius:10px;padding:8px 14px;font:600 13px system-ui;display:none;pointer-events:none}
 </style></head><body>
 <div id="hud"><div>الصحة<div id="hp"><div id="hpb"></div></div></div><div>القتلى: <span id="k">0</span><br><span id="ammo">30/30</span> · 🪙<span id="coins">0</span></div></div>
 <div id="cross"></div><div id="hit"></div>
+<div id="rb"><span id="rbn"></span><b id="rbc"></b><span id="rbcnt"></span><button id="rx">✕</button></div><div id="toast"></div>
 <div id="joy"><div id="knob"></div></div><button id="fire">ضرب</button><button id="rl">تعبئة</button><button id="jump">نط</button><button id="shopb">🛒 المتجر</button><div id="shop"><div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px"><span>🪙 <span id="sc">0</span></span><button id="sx" style="padding:8px 16px;border:0;border-radius:8px;font:700 14px system-ui">إغلاق</button></div><div id="sl"></div></div>
 <div id="menu"><h1 style="margin:0;font:900 44px system-ui;letter-spacing:4px;background:linear-gradient(#fff,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent">ARENA STRIKE</h1>
+<div style="font-size:11px;opacity:.5;margin-top:-10px">v1.2 · أونلاين P2P</div>
 <div id="msg" style="opacity:.85;line-height:1.7">اليسار: حركة · اسحب باليمين: نظر · الزر الأحمر: ضرب · الأزرق: تعبئة<br>كمبيوتر: WASD + ماوس + R</div>
-<label style="font-size:15px">القتلى للفوز: <input id="tgt" type="number" min="1" max="100" value="30" style="width:70px;padding:8px;border-radius:8px;border:0;text-align:center;font:16px system-ui"></label><button id="go">ابدأ (ضد البوتات)</button><div id="onl" style="display:none;flex-direction:column;align-items:center;gap:8px"><input id="rname" placeholder="اسم الروم" maxlength="24" style="padding:10px;border-radius:10px;border:0;text-align:center;font:16px system-ui;width:200px"><input id="rpw" type="password" placeholder="باسورد (اختياري)" maxlength="30" style="padding:10px;border-radius:10px;border:0;text-align:center;font:16px system-ui;width:200px"><button id="mk" style="padding:12px 28px;font:700 17px system-ui;border:0;border-radius:12px;background:#3b82f6;color:#fff">إنشاء روم</button><div style="font-size:13px;opacity:.8">الرومات المتاحة (اكتب الباسورد فوق لو الروم مقفولة)</div><div id="rooms" style="width:min(300px,86vw);max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;touch-action:pan-y"></div><div id="ost" style="font-size:13px;opacity:.8"></div></div></div>
+<label style="font-size:15px">القتلى للفوز: <input id="tgt" type="number" min="1" max="100" value="30" style="width:70px;padding:8px;border-radius:8px;border:0;text-align:center;font:16px system-ui"></label><button id="go">ابدأ (ضد البوتات)</button><div id="onl" style="display:flex;flex-direction:column;align-items:center;gap:8px"><input id="rname" placeholder="اسم الروم" maxlength="24" style="padding:10px;border-radius:10px;border:0;text-align:center;font:16px system-ui;width:200px"><button id="mk" style="padding:12px 28px;font:700 17px system-ui;border:0;border-radius:12px;background:#3b82f6;color:#fff">إنشاء روم</button><div style="font-size:13px;opacity:.75">أو ادخل بكود الروم</div><input id="rcode" placeholder="كود الروم" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" style="padding:10px;border-radius:10px;border:0;text-align:center;font:800 18px ui-monospace,monospace;letter-spacing:4px;width:200px;text-transform:uppercase"><button id="jn" style="padding:12px 28px;font:700 17px system-ui;border:0;border-radius:12px;background:#22c55e;color:#04210f">انضمام</button><div id="ost" style="font-size:13px;opacity:.85;max-width:300px;line-height:1.5"></div></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -179,24 +187,84 @@ if(pr.k>=target&&!stale[p.peer]&&running)endGame('خسرت — فيه لاعب �
 (pr.hits||[]).forEach(h=>{const k=p.peer+':'+h.id;if(h.to===myPeer&&!seenHit[k]){seenHit[k]=1;if(running)dmg(h.d,p.peer)}});
 if(pr.sh&&seenShot[p.peer]!==pr.sh.id){seenShot[p.peer]=pr.sh.id;gunSound(1,Math.max(.1,.7-Math.hypot(pr.sh.a[0]-P.x,pr.sh.a[2]-P.z)/60));tracer(new THREE.Vector3(...pr.sh.a),new THREE.Vector3(...pr.sh.b),0x66ddff)}
 if(pr.died&&seenDied[p.peer]!==pr.died.id){seenDied[p.peer]=pr.died.id;if(pr.died.by===myPeer)addKill()}})}
-async function enterRoom(code){$('ost').textContent='جاري الاتصال...';
-try{const rm=await window.claude.use('room');if(!rm)throw 0;room=await rm.join('g-'+code);room.peers().forEach(p=>{const q=p.presence||{};if(!p.isMe&&q.k>=(q.tg||30))stale[p.peer]=1});room.onPeers(onPeersChange);const ex=room.peers().find(p=>!p.isMe&&p.presence&&p.presence.tg);if(ex)$('tgt').value=ex.presence.tg;startGame(true);room.presence({x:P.x,z:P.z,yaw:0,k:0,tg:target});$('ost').textContent=''}
-catch(e){leaveRoom();$('ost').textContent='ما قدرتش أدخل الروم. الأونلاين بيشتغل بس لو اللينك مفتوح من حساب Claude مدعو (Share).'}}
-(async()=>{try{if(window.claude&&claude.use){const r=await claude.use('room');if(r)$('onl').style.display='flex'}}catch(e){}})();
-let DB=null,rooms={},myRoom=null;
-async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function leaveRoom(){if(room){try{room.leave()}catch(e){}}room=null;Object.keys(remotes).forEach(k=>{S.remove(remotes[k].g);delete remotes[k]});if(myRoom){clearInterval(myRoom.timer);myRoom.ref.delete().catch(()=>{});myRoom=null}}
-addEventListener('pagehide',()=>{if(myRoom)myRoom.ref.delete().catch(()=>{})});
-function renderRooms(){const l=$('rooms'),now=Date.now(),a=Object.values(rooms).filter(r=>now-r.upd<60000);l.innerHTML=a.length?'':'<div style="opacity:.7;font-size:13px">مفيش رومات دلوقتي — اعمل واحدة</div>';
-a.forEach(r=>{const d=document.createElement('div');d.className='it';d.innerHTML='<span>'+(r.pw?'🔒 ':'')+esc(r.name)+'<br><small>الهدف '+(r.goal|0)+' قتلة</small></span>';const b=document.createElement('button');b.textContent='دخول';b.onclick=()=>joinListed(r);d.appendChild(b);l.appendChild(d)})}
-async function joinListed(r){const pw=$('rpw').value||'';if(r.pw&&(await sha('v'+r.id+pw))!==r.vh){$('ost').textContent='الباسورد غلط';return}
-leaveRoom();$('tgt').value=r.goal||30;enterRoom(r.id+'-'+(await sha('j'+r.id+pw)).slice(0,10))}
-$('mk').onclick=async()=>{if(!DB){$('ost').textContent='إنشاء روم محتاج تسجيل دخول في Claude وصلاحية Contributor';return}
-leaveRoom();const name=($('rname').value||'روم').trim().slice(0,24),pw=$('rpw').value,id=Math.random().toString(36).slice(2,8),vh=pw?await sha('v'+id+pw):'',jn=id+'-'+(await sha('j'+id+pw)).slice(0,10),goal=Math.max(1,Math.min(100,+$('tgt').value||30));
-const ref=DB.collection('rooms').doc(id),put=()=>ref.set({id,name,pw:!!pw,vh,goal,upd:Date.now()}).catch(()=>{});
-await put();myRoom={ref,timer:setInterval(put,20000)};enterRoom(jn)};
-(async()=>{try{if(window.claude&&claude.use){DB=await claude.use('db');if(DB)DB.collection('rooms').onSnapshot(s=>{rooms={};s.docs.forEach(d=>{const v=d.data();if(v)rooms[d.id]=v});renderRooms()},()=>{});setInterval(renderRooms,10000);renderRooms()}}catch(e){}})();
+/* ===== أونلاين: اتصال مباشر بين اللاعبين (WebRTC عبر PeerJS ببروكر مجاني، بدون حساب ولا دفع) ===== */
+const CODE_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',PEER_PREFIX='arenastrike-',MAXP=6;
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
+function randCode(n){const a=new Uint8Array(n);if(crypto.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<n;i++)a[i]=Math.random()*256|0;let s='';for(let i=0;i<n;i++)s+=CODE_CHARS[a[i]%CODE_CHARS.length];return s}
+let pendingP={};
+const net={peer:null,host:false,me:null,live:false,code:'',name:'',conns:{},remotes:{},cb:null,myPres:{x:0,z:30,yaw:0,k:0,tg:30},
+peers(){const o=[{peer:this.me,isMe:true,sameTab:true,presence:this.myPres}];for(const id in this.remotes)o.push({peer:id,isMe:false,sameTab:false,presence:this.remotes[id]});return o},
+onPeers(fn){this.cb=fn;this.emit()},
+emit(left){if(!this.cb)return;try{this.cb({peers:this.peers(),left:left||[]})}catch(e){console.warn('peers',e)}},
+count(){return Object.keys(this.remotes).length+1},
+presence(o){for(const k in o){if(k==='x'||k==='z'||k==='yaw'||k==='k'||k==='tg')this.myPres[k]=o[k];else{this.myPres[k]=o[k];pendingP[k]=o[k]}}this.transmit()},
+transmit(){const d={x:+(+this.myPres.x).toFixed(2),z:+(+this.myPres.z).toFixed(2),yaw:+(+this.myPres.yaw).toFixed(2),k:this.myPres.k|0,tg:this.myPres.tg|0};
+for(const k in pendingP)d[k]=pendingP[k];pendingP={};
+if(this.host){for(const id in this.conns){try{this.conns[id].send({t:'p',peer:this.me,d})}catch(e){}}}
+else{const c=this.conns.host;if(c&&c.open){try{c.send({t:'p',d})}catch(e){}}}}};
+function netFail(m){$('ost').textContent=m||''}
+function updateBadge(){if(!net.live){$('rb').style.display='none';return}
+$('rbn').textContent=net.name||'روم';$('rbc').textContent=net.code;
+const n=net.count();$('rbcnt').textContent=n>1?('لاعبين '+n+'/'+MAXP):'مستني لاعبين…';$('rb').style.display='flex'}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1600)}
+function enterRoom(){room=net;room.onPeers(onPeersChange);startGame(true);
+room.peers().forEach(p=>{const q=p.presence||{};if(!p.isMe&&q.k>=(q.tg||30))stale[p.peer]=1});
+const ex=room.peers().find(p=>!p.isMe&&p.presence&&p.presence.tg);if(ex)$('tgt').value=ex.presence.tg;
+net.live=true;updateBadge();room.presence({x:P.x,z:P.z,yaw:0,k:0,tg:target})}
+function killPeer(){for(const k in net.conns){try{net.conns[k].close()}catch(e){}}net.conns={};net.remotes={};
+if(net.peer){try{net.peer.destroy()}catch(e){}}
+net.peer=null;net.me=null;net.host=false;net.live=false;net.code='';net.name='';pendingP={};net.myPres={x:0,z:30,yaw:0,k:0,tg:30}}
+function leaveRoom(){killPeer();room=null;Object.keys(remotes).forEach(k=>{S.remove(remotes[k].g);delete remotes[k]});updateBadge()}
+addEventListener('pagehide',()=>{try{if(net.peer)net.peer.destroy()}catch(e){}});
+function hostWire(c){const id=c.peer;net.conns[id]=c;
+c.on('open',()=>{try{c.send({t:'welcome',you:id,tg:target,name:net.name,peers:net.peers()})}catch(e){}});
+c.on('data',m=>{if(!m||m.t!=='p'||!m.d)return;const cur=net.remotes[id]||(net.remotes[id]={});Object.assign(cur,m.d);
+for(const k in net.conns){if(k!==id){try{net.conns[k].send({t:'p',peer:id,d:m.d})}catch(e){}}}
+net.emit();updateBadge()});
+c.on('close',()=>{delete net.conns[id];if(net.remotes[id]){delete net.remotes[id];
+for(const k in net.conns){try{net.conns[k].send({t:'left',peer:id})}catch(e){}}net.emit([id])}updateBadge()});
+c.on('error',()=>{});}
+function guestWire(c){let ok=false;net.conns.host=c;
+c.on('data',m=>{if(!m)return;
+if(m.t==='welcome'){ok=true;net.me=m.you;if(m.tg)$('tgt').value=m.tg;
+(m.peers||[]).forEach(pp=>{if(!pp.isMe&&pp.presence)net.remotes[pp.peer]=Object.assign({},pp.presence)});
+net.emit();netFail('');enterRoom();toast('دخلت الروم')}
+else if(m.t==='p'&&m.peer){net.remotes[m.peer]=Object.assign(net.remotes[m.peer]||{},m.d);net.emit();updateBadge()}
+else if(m.t==='left'&&m.peer){if(net.remotes[m.peer]){delete net.remotes[m.peer];net.emit([m.peer])}updateBadge()}});
+c.on('close',()=>{if(net.live){leaveRoom();endGame('انتهى الاتصال بصاحب الروم ✋')}});
+c.on('error',()=>{});return()=>ok;}
+function createRoom(){const name=($('rname').value||'').trim().slice(0,24)||('روم '+randCode(3));const code=randCode(6);
+netFail('جاري إنشاء الروم...');let p;try{p=new Peer(PEER_PREFIX+code,{config:ICE,debug:1})}catch(e){return netFail('مكتبة الاتصال مش موجودة')}
+net.peer=p;let done=false;
+const fail=m=>{if(done)return;done=true;killPeer();netFail(m)};
+p.on('open',id=>{if(done)return;done=true;net.host=true;net.me=id;net.code=code;net.name=name;p.on('connection',hostWire);
+netFail('');enterRoom();toast('الروم اتعمل — ابعت الكود لصاحبك')});
+p.on('error',e=>{const t=e&&e.type;
+if(t==='unavailable-id')fail('الكود مستخدم، جرّب تاني');
+else if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed')fail('خدمة الاتصال مش متاحة دلوقتي — اتأكد من النت وجرّب تاني');
+else if(!net.live)fail('مش قادر أفتح الروم ('+(t||'خطأ')+')')});
+setTimeout(()=>{if(!done)fail('السيرفر مش رد في الوقت المناسب — جرّب تاني')},15000);}
+function joinRoom(){const code=($('rcode').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+if(code.length<4)return netFail('اكتب كود الروم');
+netFail('جاري الاتصال بالروم...');let p;try{p=new Peer(undefined,{config:ICE,debug:1})}catch(e){return netFail('مكتبة الاتصال مش موجودة')}
+net.peer=p;let done=false;
+const fail=m=>{if(done)return;done=true;killPeer();netFail(m)};
+p.on('open',()=>{const c=p.connect(PEER_PREFIX+code,{reliable:true});const got=guestWire(c);
+c.on('open',()=>{if(!done)netFail('متصل بالسيرفر — بستنى صاحب الروم...')});
+const iv=setInterval(()=>{if(got()){done=true;clearInterval(iv)}},200);
+setTimeout(()=>{clearInterval(iv);if(!done)fail('الروم مش رد — اتأكد من الكود')},20000)});
+p.on('error',e=>{const t=e&&e.type;
+if(t==='peer-unavailable')fail('مفيش روم بالكود ده — اتأكد من الكود');
+else if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed')fail('خدمة الاتصال مش متاحة دلوقتي — اتأكد من النت وجرّب تاني');
+else if(!net.live)fail('مش قادر أتصل ('+(t||'خطأ')+')')});}
+$('mk').onclick=()=>{leaveRoom();createRoom()};
+$('jn').onclick=()=>{leaveRoom();joinRoom()};
+$('rcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('jn').click()});
+$('rbc').onclick=async()=>{const c=net.code;if(!c)return;
+try{await navigator.clipboard.writeText(c);toast('اتنسخ الكود: '+c)}catch(e){
+try{const t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('اتنسخ الكود: '+c)}catch(x){toast('الكود: '+c)}}};
+$('rx').onclick=()=>{leaveRoom();endGame('خرجت من الروم')};
+updateBadge();
 let AC=null,NB=null,CV=null;
 function audio(){if(!AC){const AX=window.AudioContext||window.webkitAudioContext;if(!AX)return null;AC=new AX();const sr=AC.sampleRate,d=(NB=AC.createBuffer(1,sr,sr)).getChannelData(0);for(let i=0;i<sr;i++)d[i]=Math.random()*2-1;const rl=(sr*1.3)|0,rb=AC.createBuffer(2,rl,sr);for(let c=0;c<2;c++){const r=rb.getChannelData(c);for(let i=0;i<rl;i++)r[i]=(Math.random()*2-1)*Math.pow(1-i/rl,3)}CV=AC.createConvolver();CV.buffer=rb;CV.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
 function nz(a,t,dur,type,f,q,vol,out){const s=a.createBufferSource();s.buffer=NB;s.playbackRate.value=.8+Math.random()*.4;const b=a.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;const g=a.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(b);b.connect(g);g.connect(out);s.start(t);s.stop(t+dur+.02)}
