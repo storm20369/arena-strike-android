@@ -200,7 +200,7 @@ count(){return Object.keys(this.remotes).length+1},
 presence(o){for(const k in o){if(k==='x'||k==='z'||k==='yaw'||k==='k'||k==='tg')this.myPres[k]=o[k];else{this.myPres[k]=o[k];pendingP[k]=o[k]}}this.transmit()},
 transmit(){const d={x:+(+this.myPres.x).toFixed(2),z:+(+this.myPres.z).toFixed(2),yaw:+(+this.myPres.yaw).toFixed(2),k:this.myPres.k|0,tg:this.myPres.tg|0};
 for(const k in pendingP)d[k]=pendingP[k];pendingP={};
-if(this.host){for(const id in this.conns){try{this.conns[id].send({t:'p',peer:this.me,d})}catch(e){}}}
+if(this.host){for(const id in this.conns){const c=this.conns[id];if(c&&c.open){try{c.send({t:'p',peer:this.me,d})}catch(e){}}}}
 else{const c=this.conns.host;if(c&&c.open){try{c.send({t:'p',d})}catch(e){}}}}};
 function netFail(m){$('ost').textContent=m||''}
 function updateBadge(){if(!net.live){$('rb').style.display='none';return}
