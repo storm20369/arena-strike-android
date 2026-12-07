@@ -226,7 +226,7 @@ for(const k in net.conns){try{net.conns[k].send({t:'left',peer:id})}catch(e){}}n
 c.on('error',()=>{});}
 function guestWire(c){let ok=false;net.conns.host=c;
 c.on('data',m=>{if(!m)return;
-if(m.t==='welcome'){ok=true;net.me=m.you;if(m.tg)$('tgt').value=m.tg;
+if(m.t==='welcome'){ok=true;net.me=m.you;if(m.name)net.name=m.name;if(m.tg)$('tgt').value=m.tg;
 (m.peers||[]).forEach(pp=>{if(!pp.isMe&&pp.presence)net.remotes[pp.peer]=Object.assign({},pp.presence)});
 net.emit();netFail('');enterRoom();toast('دخلت الروم')}
 else if(m.t==='p'&&m.peer){net.remotes[m.peer]=Object.assign(net.remotes[m.peer]||{},m.d);net.emit();updateBadge()}
@@ -245,7 +245,7 @@ else if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-close
 else if(!net.live)fail('مش قادر أفتح الروم ('+(t||'خطأ')+')')});
 setTimeout(()=>{if(!done)fail('السيرفر مش رد في الوقت المناسب — جرّب تاني')},15000);}
 function joinRoom(){const code=($('rcode').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
-if(code.length<4)return netFail('اكتب كود الروم');
+if(code.length<4)return netFail('اكتب كود الروم');net.code=code;
 netFail('جاري الاتصال بالروم...');let p;try{p=new Peer(undefined,{config:ICE,debug:1})}catch(e){return netFail('مكتبة الاتصال مش موجودة')}
 net.peer=p;let done=false;
 const fail=m=>{if(done)return;done=true;killPeer();netFail(m)};
