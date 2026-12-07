@@ -2,6 +2,8 @@ name: Build APK
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,8 +23,19 @@ jobs:
           sed -i 's/<activity /<activity android:screenOrientation="sensorLandscape" /' android/app/src/main/AndroidManifest.xml
           sed -i 's#<item name="android:background">@null</item>#<item name="android:background">@null</item><item name="android:windowFullscreen">true</item>#' android/app/src/main/res/values/styles.xml
       - run: npx cap sync android
+      - name: Apply launcher icon
+        run: |
+          base64 -d icon/arena-icon.b64 > "$RUNNER_TEMP/arena-icon.png"
+          python3 tools/make_icons.py "$RUNNER_TEMP/arena-icon.png" android/app/src/main/res
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: arena-strike-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish release v1.1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/arena-strike-app-debug.apk
+          gh release create v1.1 out/arena-strike-app-debug.apk --repo "${{ github.repository }}" --title "Arena Strike 1.1" --notes "Arena Strike debug APK with the new launcher icon." || gh release upload v1.1 out/arena-strike-app-debug.apk --repo "${{ github.repository }}" --clobber
