@@ -39,7 +39,7 @@ jobs:
         run: |
           base64 -d as-release.jks.b64 > "$AS_KEYSTORE"
           keytool -list -v -keystore "$AS_KEYSTORE" -storepass "$AS_STORE_PASS" | grep -E 'SHA256:|Owner:'
-      - name: Set version 1.2 and release signing (fixed keystore in repo)
+      - name: Set version 1.2 and release signing
         run: |
           python3 - <<'PY'
           import io, re
@@ -47,20 +47,22 @@ jobs:
           s = io.open(p, encoding='utf-8').read()
           s = re.sub(r'versionCode\s+\d+', 'versionCode 3', s, count=1)
           s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.2"', s, count=1)
-          sign = '''    signingConfigs {
-              release {
-                  storeFile file(System.getenv("AS_KEYSTORE"))
-                  storePassword System.getenv("AS_STORE_PASS")
-                  keyAlias System.getenv("AS_KEY_ALIAS")
-                  keyPassword System.getenv("AS_KEY_PASS")
-              }
-          }
-'''
+          sign = "\n".join([
+              "    signingConfigs {",
+              "        release {",
+              '            storeFile file(System.getenv("AS_KEYSTORE"))',
+              '            storePassword System.getenv("AS_STORE_PASS")',
+              '            keyAlias System.getenv("AS_KEY_ALIAS")',
+              '            keyPassword System.getenv("AS_KEY_PASS")',
+              "        }",
+              "    }",
+              "",
+          ])
           i = s.index('android {') + len('android {')
-          s = s[:i] + '\n' + sign + s[i:]
+          s = s[:i] + "\n" + sign + s[i:]
           s = s.replace('buildTypes {', 'buildTypes {\n        release { signingConfig signingConfigs.release }', 1)
           io.open(p, 'w', encoding='utf-8').write(s)
-          print(s[:1600])
+          print(s[:2000])
           PY
       - name: Build signed release APK
         run: cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon
@@ -76,7 +78,7 @@ jobs:
           echo "== size"; stat -c '%s bytes' "$APK"
           echo "== md5"; md5sum "$APK"
           echo "== sha256"; sha256sum "$APK"
-          echo "== expected signer (from committed keystore)"
+          echo "== expected signer (from the committed keystore)"
           keytool -list -v -keystore "$AS_KEYSTORE" -storepass "$AS_STORE_PASS" | grep -E 'SHA256:|Owner:'
           mkdir -p out
           cp "$APK" out/arena-strike-v1.2.apk
@@ -88,5 +90,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          NOTES="Arena Strike 1.2 — أونلاين: اعمل روم باسم، هيظهر كود فوق في النص، وصاحبك يكتب الكود ويضغط انضمام. Signed APK with a fixed keystore, so it installs over v1.1."
+          NOTES="Arena Strike 1.2 - online rooms: create a room with a name, a room code shows at the top of the screen, the other player types the code and taps join. Signed with a fixed keystore so it installs over v1.1."
           gh release create v1.2 out/arena-strike-v1.2.apk --repo "${{ github.repository }}" --title "Arena Strike 1.2" --notes "$NOTES" || gh release upload v1.2 out/arena-strike-v1.2.apk --repo "${{ github.repository }}" --clobber
