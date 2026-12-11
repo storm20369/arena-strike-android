@@ -39,14 +39,14 @@ jobs:
         run: |
           base64 -d as-release.jks.b64 > "$AS_KEYSTORE"
           keytool -list -v -keystore "$AS_KEYSTORE" -storepass "$AS_STORE_PASS" | grep -E 'SHA256:|Owner:'
-      - name: Set version 1.4 and release signing
+      - name: Set version 1.5 and release signing
         run: |
           python3 - <<'PY'
           import io, re
           p = 'android/app/build.gradle'
           s = io.open(p, encoding='utf-8').read()
-          s = re.sub(r'versionCode\s+\d+', 'versionCode 5', s, count=1)
-          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.4"', s, count=1)
+          s = re.sub(r'versionCode\s+\d+', 'versionCode 6', s, count=1)
+          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.5"', s, count=1)
           sign = "\n".join([
               "    signingConfigs {",
               "        release {",
@@ -81,21 +81,25 @@ jobs:
           echo "== expected signer (from the committed keystore)"
           keytool -list -v -keystore "$AS_KEYSTORE" -storepass "$AS_STORE_PASS" | grep -E 'SHA256:|Owner:'
           mkdir -p out
-          cp "$APK" out/arena-strike-v1.4.apk
+          cp "$APK" out/arena-strike-v1.5.apk
       - uses: actions/upload-artifact@v4
         with:
           name: arena-strike-apk
           path: android/app/build/outputs/apk/release/app-release.apk
-      - name: Publish release v1.4
+      - name: Publish release v1.5
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cat > notes.txt <<'N'
-          Arena Strike 1.4
-          - Fixed the on-screen controls: fire, jump, reload and the movement joystick now respond to touch.
-          - The joystick, fire, jump and reload buttons no longer sit under a layer that ignored touches.
-          - Added a fallback for phones whose browser does not support pointer events.
-          - Everything from 1.3 is unchanged: the new look, the HUD, the shop, upgrade, settings, help and player names.
-          Signed with the same keystore, so it installs over 1.3.
+          حرب الأبطال 1.5 - معركة من أجل النصر
+          - تصميم جديد بالكامل على شكل الصورة اللي بعتها: اسم اللعبة حرب الأبطال والشعار الذهبي.
+          - شاشة البداية: بطل وخلفية معركة، أزرار ذهبية وأزرق لامعة.
+          - HUD جديد: شريط صحة أحمر، عداد ذخيرة بالاحتياط، مؤقت، رادار دائري.
+          - الذخيرة بقت احتياط (180) وتزيد 45 مع كل قتلة.
+          - إشارة إصابة، كومبو، سجل القتلات في الشاشة.
+          - شاشة "تم إكمال المهام!" بمكافأة 800 عملة و 30 جوهرة.
+          - المتجر: تبويب عملات جديد (باقات عملات بالجواهر).
+          - الترقية والإعدادات والمساعدة بتصميم جديد.
+          نفس التوقيع، فتتنزل فوق 1.4 من غير مسح.
           N
-          gh release create v1.4 out/arena-strike-v1.4.apk --repo "${{ github.repository }}" --title "Arena Strike 1.4" --notes-file notes.txt || gh release upload v1.4 out/arena-strike-v1.4.apk --repo "${{ github.repository }}" --clobber
+          gh release create v1.5 out/arena-strike-v1.5.apk --repo "${{ github.repository }}" --title "حرب الأبطال 1.5" --notes-file notes.txt || gh release upload v1.5 out/arena-strike-v1.5.apk --repo "${{ github.repository }}" --clobber
