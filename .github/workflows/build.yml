@@ -39,14 +39,14 @@ jobs:
         run: |
           base64 -d as-release.jks.b64 > "$AS_KEYSTORE"
           keytool -list -v -keystore "$AS_KEYSTORE" -storepass "$AS_STORE_PASS" | grep -E 'SHA256:|Owner:'
-      - name: Set version 1.5 and release signing
+      - name: Set version 1.6 and release signing
         run: |
           python3 - <<'PY'
           import io, re
           p = 'android/app/build.gradle'
           s = io.open(p, encoding='utf-8').read()
-          s = re.sub(r'versionCode\s+\d+', 'versionCode 6', s, count=1)
-          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.5"', s, count=1)
+          s = re.sub(r'versionCode\s+\d+', 'versionCode 7', s, count=1)
+          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.6"', s, count=1)
           sign = "\n".join([
               "    signingConfigs {",
               "        release {",
@@ -81,25 +81,22 @@ jobs:
           echo "== expected signer (from the committed keystore)"
           keytool -list -v -keystore "$AS_KEYSTORE" -storepass "$AS_STORE_PASS" | grep -E 'SHA256:|Owner:'
           mkdir -p out
-          cp "$APK" out/arena-strike-v1.5.apk
+          cp "$APK" out/arena-strike-v1.6.apk
       - uses: actions/upload-artifact@v4
         with:
           name: arena-strike-apk
           path: android/app/build/outputs/apk/release/app-release.apk
-      - name: Publish release v1.5
+      - name: Publish release v1.6
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cat > notes.txt <<'N'
-          حرب الأبطال 1.5 - معركة من أجل النصر
-          - تصميم جديد بالكامل على شكل الصورة اللي بعتها: اسم اللعبة حرب الأبطال والشعار الذهبي.
-          - شاشة البداية: بطل وخلفية معركة، أزرار ذهبية وأزرق لامعة.
-          - HUD جديد: شريط صحة أحمر، عداد ذخيرة بالاحتياط، مؤقت، رادار دائري.
-          - الذخيرة بقت احتياط (180) وتزيد 45 مع كل قتلة.
-          - إشارة إصابة، كومبو، سجل القتلات في الشاشة.
-          - شاشة "تم إكمال المهام!" بمكافأة 800 عملة و 30 جوهرة.
-          - المتجر: تبويب عملات جديد (باقات عملات بالجواهر).
-          - الترقية والإعدادات والمساعدة بتصميم جديد.
-          نفس التوقيع، فتتنزل فوق 1.4 من غير مسح.
+          حرب الأبطال 1.6 - جوة اللعب بشكل جديد خالص
+          - البيئة بقت مدينة حقيقية: عمارات بشبابيك وأبواب، حواجز أسمنت، أكياس رمل، براميل، صناديق خشب، نخيل، عربيات محطمة، وصخور.
+          - إضاءة شمس حقيقية بظلال على الأرض، وسماء متدرجة بضباب حراري وغبار في الهوا.
+          - السلاح في إيدك بقى موديل كامل (مسدس/بندقية حسب اللي معاك) بإيدين وجوانتي وأكمام، مع اهتزاز وانطلاق وميض عند الضرب وحركة تعبئة.
+          - الجنود بقوا عساكر: خوذة ونظارة وسترة تكتيكية وشنطة ظهر وشنطة ذخيرة وبندقية في الإيد.
+          - الـ HUD بقى عسكري: شريط بوصلة فوق بيتحرك مع اتجاهك، شريط صحة مقسم، عداد ذخيرة مع اسم السلاح، رادار بيمسح، وكروس هير بيتوسع مع الضرب.
+          نفس التوقيع، فتتنزل فوق 1.5 من غير مسح.
           N
-          gh release create v1.5 out/arena-strike-v1.5.apk --repo "${{ github.repository }}" --title "حرب الأبطال 1.5" --notes-file notes.txt || gh release upload v1.5 out/arena-strike-v1.5.apk --repo "${{ github.repository }}" --clobber
+          gh release create v1.6 out/arena-strike-v1.6.apk --repo "${{ github.repository }}" --title "حرب الأبطال 1.6" --notes-file notes.txt || gh release upload v1.6 out/arena-strike-v1.6.apk --repo "${{ github.repository }}" --clobber
