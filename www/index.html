@@ -1596,8 +1596,8 @@ function reload(){
   if(SP){updAmmo();return}
   if(mag>=magSize())return;
   if(reserve<=0){toast(t('noammo'));return}
-  reloading=true;$('mag').textContent='...';vmRelT=ms/1000;clk(0);
   const ms=reloadMs();
+  reloading=true;$('mag').textContent='...';vmRelT=ms/1000;clk(0);
   setTimeout(function(){clk(1)},ms*.7);
   setTimeout(function(){
     const take=Math.min(magSize()-mag,reserve);
