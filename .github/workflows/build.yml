@@ -39,14 +39,14 @@ jobs:
         run: |
           base64 -d as-release.jks.b64 > "$AS_KEYSTORE"
           keytool -list -v -keystore "$AS_KEYSTORE" -storepass "$AS_STORE_PASS" | grep -E 'SHA256:|Owner:'
-      - name: Set version 1.7 and release signing
+      - name: Set version 1.8 and release signing
         run: |
           python3 - <<'PY'
           import io, re
           p = 'android/app/build.gradle'
           s = io.open(p, encoding='utf-8').read()
-          s = re.sub(r'versionCode\s+\d+', 'versionCode 8', s, count=1)
-          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.7"', s, count=1)
+          s = re.sub(r'versionCode\s+\d+', 'versionCode 9', s, count=1)
+          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.8"', s, count=1)
           sign = "\n".join([
               "    signingConfigs {",
               "        release {",
@@ -81,19 +81,22 @@ jobs:
           echo "== expected signer (from the committed keystore)"
           keytool -list -v -keystore "$AS_KEYSTORE" -storepass "$AS_STORE_PASS" | grep -E 'SHA256:|Owner:'
           mkdir -p out
-          cp "$APK" out/arena-strike-v1.7.apk
+          cp "$APK" out/arena-strike-v1.8.apk
       - uses: actions/upload-artifact@v4
         with:
           name: arena-strike-apk
           path: android/app/build/outputs/apk/release/app-release.apk
-      - name: Publish release v1.7
+      - name: Publish release v1.8
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cat > notes.txt <<'N'
-          حرب الأبطال 1.7 - إصلاح زر التعبئة
-          - زر إعادة التعبئة بقى شغال: كان فيه خطأ في كود التعبئة بيوقفها أول ما تدوس الزرار، وبعدها السلاح مكانش بيضرب خالص.
-          - التعبئة بتكمل لآخرها وعداد الذخيرة بيتحدث لوحده، ومن زرار R على الكمبيوتر كمان.
-          نفس التوقيع، فتتنزل فوق 1.6 من غير مسح.
+          حرب الأبطال 1.8 - عربيات وتيمات ونظام إسعاف
+          - 6 عربيات: جيب عسكري، باجي، مصل، سيدان، مونستر، ودون باجي. بتشتري عربية مرة واحدة في الجولة من زر "عربية" تحت الرادار، وبتعيش دقيقة ونص وبعدها بتختفي.
+          - اركب بالزر الأخضر، والعصا بتحرك وتلف. لو حد داسك بالعربية بتقع، ولو داسك تاني بتموت على طول.
+          - تيمات: انت وفريقك ضد الخصم. مفيش إصابة على زميلك في الفريق.
+          - نظام الإسعاف: لما دمك يخلص مابتموتش، بتقع على الأرض وتنزف 10 كل 10 ثواني وتقدر تتحرك ببطء. زميلك في الفريق لازم يرفعك. لو الخصم ضربك وانت واقع بيموتك.
+          - زر جديد بيبدل بين منظور الشخص الأول والشخص التالت.
+          نفس التوقيع، فتتنزل فوق 1.7 من غير مسح.
           N
-          gh release create v1.7 out/arena-strike-v1.7.apk --repo "${{ github.repository }}" --title "حرب الأبطال 1.7" --notes-file notes.txt || gh release upload v1.7 out/arena-strike-v1.7.apk --repo "${{ github.repository }}" --clobber
+          gh release create v1.8 out/arena-strike-v1.8.apk --repo "${{ github.repository }}" --title "حرب الأبطال 1.8" --notes-file notes.txt || gh release upload v1.8 out/arena-strike-v1.8.apk --repo "${{ github.repository }}" --clobber
