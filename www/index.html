@@ -2308,7 +2308,7 @@ function loop(ts){
       c.speed-=c.speed*(Math.abs(f)<.08?2.2:.5)*dt;
       c.speed=Math.max(-c.def.spd*.5,Math.min(c.def.spd,c.speed));
       const turnK=Math.min(1,Math.abs(c.speed)/5);
-      c.yaw+=s*c.def.turn*turnK*dt*(c.speed<0?-1:1);
+      c.yaw-=s*c.def.turn*turnK*dt*(c.speed<0?-1:1);
       const ox=c.x,oz=c.z;
       mvEnt(c,-Math.sin(c.yaw)*c.speed*dt,-Math.cos(c.yaw)*c.speed*dt,1.35);
       if(Math.abs(c.x-ox)<1e-5&&Math.abs(c.z-oz)<1e-5&&Math.abs(c.speed)>3)c.speed*=-.28;
