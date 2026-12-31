@@ -39,14 +39,14 @@ jobs:
         run: |
           base64 -d as-release.jks.b64 > "$AS_KEYSTORE"
           keytool -list -v -keystore "$AS_KEYSTORE" -storepass "$AS_STORE_PASS" | grep -E 'SHA256:|Owner:'
-      - name: Set version 1.9 and release signing
+      - name: Set version 2.0 and release signing
         run: |
           python3 - <<'PY'
           import io, re
           p = 'android/app/build.gradle'
           s = io.open(p, encoding='utf-8').read()
-          s = re.sub(r'versionCode\s+\d+', 'versionCode 10', s, count=1)
-          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.9"', s, count=1)
+          s = re.sub(r'versionCode\s+\d+', 'versionCode 11', s, count=1)
+          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "2.0"', s, count=1)
           sign = "\n".join([
               "    signingConfigs {",
               "        release {",
@@ -81,18 +81,25 @@ jobs:
           echo "== expected signer (from the committed keystore)"
           keytool -list -v -keystore "$AS_KEYSTORE" -storepass "$AS_STORE_PASS" | grep -E 'SHA256:|Owner:'
           mkdir -p out
-          cp "$APK" out/arena-strike-v1.9.apk
+          cp "$APK" out/arena-strike-v2.0.apk
       - uses: actions/upload-artifact@v4
         with:
           name: arena-strike-apk
           path: android/app/build/outputs/apk/release/app-release.apk
-      - name: Publish release v1.9
+      - name: Publish release v2.0
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cat > notes.txt <<'N'
-          حرب الأبطال 1.9 - إصلاح الدركسيون
-          - الدركسيون كان معكوس في العربيات: لما تروح يمين كانت بتلف شمال، والعكس. اتصلح وبقى طبيعي.
-          - نفس التوقيع، فتتنزل فوق 1.8 من غير مسح.
+          أرينا سترايك 2.0 - الجرافيكس
+          - خامات PBR حقيقية: نتوءات (normal) وخشونة (roughness) وانعكاس معدني على الرمل والحيطان والخشب والحديد والزجاج.
+          - إضاءة بيئية IBL: الزجاج والحديد بقوا يعكسوا السما فعلاً.
+          - Instancing: النخل والصخور وأكياس الرمل والبراميل والصناديق وأبراج الأفق - كل نوع بقى draw call واحد، فاللعبة أخف على الموبايل.
+          - انعكاس مرايا حقيقي (planar reflection) على بركة المية في ركن الخريطة عند 34,33.
+          - توهج Bloom على لافتات النيون والكشافات والشمس.
+          - أشعة شمس حجمية بتخترق التراب (volumetric sun shafts).
+          - تدريج ألوان: تباين وتشبع ودفء وفينييت وحبيبات فيلم.
+          - إعدادات > الجرافيك > خفيف بيقفل كل التأثيرات دي لو الجهاز تعب.
+          - نفس التوقيع، فبتنزل فوق 1.9 من غير مسح.
           N
-          gh release create v1.9 out/arena-strike-v1.9.apk --repo "${{ github.repository }}" --title "حرب الأبطال 1.9" --notes-file notes.txt || gh release upload v1.9 out/arena-strike-v1.9.apk --repo "${{ github.repository }}" --clobber
+          gh release create v2.0 out/arena-strike-v2.0.apk --repo "${{ github.repository }}" --title "أرينا سترايك 2.0" --notes-file notes.txt || gh release upload v2.0 out/arena-strike-v2.0.apk --repo "${{ github.repository }}" --clobber
