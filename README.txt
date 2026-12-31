@@ -6,6 +6,19 @@ Arena Strike - APK project
 Every release is signed with the same keystore (as-release.jks, password in
 .github/workflows/build.yml), so new versions install over the old one.
 
+
+What is new in v2.0 (graphics)
+- PBR materials: normal + roughness maps on sand, stucco, wood, rust, burlap,
+  rock; glass is now a clear-coat physical material.
+- Image based lighting (PMREM environment) so metal and glass reflect the sky.
+- Instancing: palms, rocks, sandbags, barrels, crates and the skyline each draw
+  in a single call (fewer draw calls, less memory on the phone).
+- Real planar reflection on the oasis pool at x=34 z=33.
+- Bloom on neon signs, lamp heads and the sun; volumetric sun shafts in the dust;
+  colour grading (contrast, saturation, warm tint, vignette, grain).
+- Settings -> Graphics -> low turns all of the post effects off.
+- Same signing key: installs over v1.9.
+
 What is new in v1.3
 - New main menu: player card with level bar, coins and gems, gold play button,
   achievements / leaderboard / daily missions on the side, and shop, upgrade,
