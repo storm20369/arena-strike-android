@@ -630,7 +630,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const VERSION='1.9';
+const VERSION='2.0';
 const HERO='data:image/jpeg;base64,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'
@@ -1083,7 +1083,7 @@ function glowCanvas(inner,outer){
 })();
 S.fog=new THREE.Fog(0xd8c2a0,48,205);
 const C=new THREE.PerspectiveCamera(70,1,.05,420);C.rotation.order='YXZ';S.add(C);
-function rs(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+function rs(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();if(window.GX)GX.resize(w,h)}
 addEventListener('resize',rs);addEventListener('orientationchange',function(){setTimeout(rs,120)});
 
 /* ---------- lighting ---------- */
@@ -1211,73 +1211,96 @@ wall(-21,-21,10,1.7,.8);
 wall(4,-26,.8,1.5,6,MAT.stucco);
 wall(30,-6,8,1.4,.8);
 
-/* ---------- sandbag lines ---------- */
+/* ---------- sandbag lines (instanced: every bag in one draw call) ---------- */
+const sandbagList=[];
 function sandbags(x,z,len,rot){
-  const g=new THREE.Group();
   const rows=3,per=Math.max(3,Math.round(len/.72));
+  const M=new THREE.Matrix4().makeRotationY(rot||0).setPosition(x,0,z);
   for(let r=0;r<rows;r++){
     for(let i=0;i<per-(r%2?1:0);i++){
-      const s=new THREE.Mesh(new THREE.SphereGeometry(.34,10,7),MAT.burlap);
-      s.scale.set(1,.52,.62);
-      s.position.set(-len/2+.36+i*.72+(r%2?.36:0),.19+r*.28,(r%2?.04:-.04));
-      s.rotation.y=(Math.random()-.5)*.4;
-      s.castShadow=true;s.receiveShadow=true;g.add(s);obs.push(s);
+      const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,(Math.random()-.5)*.4,0));
+      const p=new THREE.Vector3(-len/2+.36+i*.72+(r%2?.36:0),.19+r*.28,(r%2?.04:-.04));
+      sandbagList.push(new THREE.Matrix4().compose(p,q,new THREE.Vector3(1,.52,.62)).premultiply(M));
     }
   }
-  g.position.set(x,0,z);g.rotation.y=rot||0;S.add(g);
   const w=rot&&Math.abs(Math.sin(rot))>.7?.9:len, d=rot&&Math.abs(Math.sin(rot))>.7?len:.9;
   boxes.push({x:x,z:z,hw:w/2,hd:d/2});
-  return g;
 }
 sandbags(7,-13,5.4,0);
 sandbags(-17,13,4.4,.3);
 sandbags(25,5,4.6,-.2);
 sandbags(-9,-27,5.2,.1);
 sandbags(21,-27,4,1.5);
+(function(){
+  const im=new THREE.InstancedMesh(new THREE.SphereGeometry(.34,10,7),MAT.burlap,sandbagList.length);
+  sandbagList.forEach(function(m,i){im.setMatrixAt(i,m)});
+  im.castShadow=true;im.receiveShadow=true;im.instanceMatrix.needsUpdate=true;S.add(im);obs.push(im);
+})();
 
-/* ---------- barrels / crates / rocks ---------- */
-function barrel(x,z,tilt){
-  const m=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.92,14),MAT.rust);
-  m.position.set(x,.46,z);if(tilt)m.rotation.z=tilt;
-  deco(m);boxes.push({x:x,z:z,hw:.3,hd:.3});return m;
-}
-[[12,-4],[12.8,-4.9],[-23,8],[-23.8,8.7],[28,-2],[28.7,-2.8],[-6,-19],[6,7]].forEach(function(p,i){barrel(p[0],p[1],i%3?.02:-.06)});
+/* ---------- barrels / crates / rocks (all instanced) ---------- */
+(function barrelsInstanced(){
+  const list=[];
+  [[12,-4],[12.8,-4.9],[-23,8],[-23.8,8.7],[28,-2],[28.7,-2.8],[-6,-19],[6,7]].forEach(function(p,i){
+    const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,0,i%3?.02:-.06));
+    list.push(new THREE.Matrix4().compose(new THREE.Vector3(p[0],.46,p[1]),q,new THREE.Vector3(1,1,1)));
+    boxes.push({x:p[0],z:p[1],hw:.3,hd:.3});
+  });
+  const im=new THREE.InstancedMesh(new THREE.CylinderGeometry(.3,.3,.92,14),MAT.rust,list.length);
+  list.forEach(function(m,i){im.setMatrixAt(i,m)});
+  im.castShadow=true;im.receiveShadow=true;im.instanceMatrix.needsUpdate=true;S.add(im);obs.push(im);
+})();
 
-function crate(x,z,s,y){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(s,s,s),MAT.wood);
-  m.position.set(x,(y||0)+s/2,z);m.rotation.y=(Math.random()-.5)*.4;
-  deco(m);boxes.push({x:x,z:z,hw:s/2+.1,hd:s/2+.1});return m;
-}
-crate(16,9,1.2);crate(17.1,9.2,1,1.2);crate(-11,-13,1.1);crate(-12,-13.6,.9);
-crate(27,23,1.2);crate(-29,-3,1.1);crate(-29.6,-4,1,1.1);crate(9,-30,1.2);
-
-for(let i=0;i<12;i++){
-  const x=(rnd()-.5)*84,z=(rnd()-.5)*84;
-  if(Math.hypot(x,z-30)<7)continue;
-  const r=.28+rnd()*.55;
-  const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),MAT.rock);
-  m.position.set(x,r*.55,z);m.rotation.set(rnd()*3,rnd()*3,rnd()*3);
-  m.scale.set(1,.7+rnd()*.4,1);
-  deco(m);
-}
-
-/* ---------- palm trees ---------- */
-function palm(x,z,h){
-  const g=new THREE.Group();
-  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.15,.26,h,8),MAT.trunk);
-  tr.position.y=h/2;tr.rotation.z=.04;tr.castShadow=true;g.add(tr);obs.push(tr);
-  for(let i=0;i<7;i++){
-    const leaf=new THREE.Mesh(new THREE.ConeGeometry(.34,h*.52,4,1,true),MAT.leaf);
-    leaf.scale.set(1,.13,1);
-    leaf.position.set(0,h-.1,0);
-    leaf.rotation.set(1.78,i*2.24,0);
-    leaf.castShadow=true;g.add(leaf);
+(function cratesInstanced(){
+  const list=[];
+  function crate(x,z,s,y){
+    const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,(Math.random()-.5)*.4,0));
+    list.push(new THREE.Matrix4().compose(new THREE.Vector3(x,(y||0)+s/2,z),q,new THREE.Vector3(s,s,s)));
+    boxes.push({x:x,z:z,hw:s/2+.1,hd:s/2+.1});
   }
-  g.position.set(x,0,z);g.rotation.y=rnd()*6;S.add(g);
-  boxes.push({x:x,z:z,hw:.3,hd:.3});
-  return g;
-}
-palm(-19,-18,7.5);palm(22,26,6.4);palm(-35,-2,8);palm(14,-26,7);palm(41,-31,7.6);palm(-14,34,6.8);
+  crate(16,9,1.2);crate(17.1,9.2,1,1.2);crate(-11,-13,1.1);crate(-12,-13.6,.9);
+  crate(27,23,1.2);crate(-29,-3,1.1);crate(-29.6,-4,1,1.1);crate(9,-30,1.2);
+  const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),MAT.wood,list.length);
+  list.forEach(function(m,i){im.setMatrixAt(i,m)});
+  im.castShadow=true;im.receiveShadow=true;im.instanceMatrix.needsUpdate=true;S.add(im);obs.push(im);
+})();
+
+(function rocksInstanced(){
+  const list=[];
+  for(let i=0;i<12;i++){
+    const x=(rnd()-.5)*84,z=(rnd()-.5)*84;
+    if(Math.hypot(x,z-30)<7)continue;
+    const r=.28+rnd()*.55;
+    const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd()*3,rnd()*3,rnd()*3));
+    list.push(new THREE.Matrix4().compose(new THREE.Vector3(x,r*.55,z),q,new THREE.Vector3(r,r*(.7+rnd()*.4),r)));
+  }
+  const im=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0),MAT.rock,list.length);
+  list.forEach(function(m,i){im.setMatrixAt(i,m)});
+  im.castShadow=true;im.receiveShadow=true;im.instanceMatrix.needsUpdate=true;S.add(im);obs.push(im);
+})();
+
+/* ---------- palm trees (instanced: 1 draw call for trunks, 1 for all leaves) ---------- */
+(function palmsInstanced(){
+  const spots=[[-19,-18,7.5],[22,26,6.4],[-35,-2,8],[14,-26,7],[41,-31,7.6],[-14,34,6.8]];
+  const trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.15,.26,1,8),MAT.trunk,spots.length);
+  const leaves=new THREE.InstancedMesh(new THREE.ConeGeometry(.34,1,4,1,true),MAT.leaf,spots.length*7);
+  const M=new THREE.Matrix4(),L=new THREE.Matrix4(),q=new THREE.Quaternion(),
+        e=new THREE.Euler(),v=new THREE.Vector3(),sc=new THREE.Vector3();
+  let li=0;
+  spots.forEach(function(p,i){
+    const x=p[0],z=p[1],h=p[2];
+    M.makeRotationY(rnd()*6).setPosition(x,0,z);
+    e.set(0,0,.04);q.setFromEuler(e);v.set(0,h/2,0);sc.set(1,h,1);
+    L.compose(v,q,sc);trunks.setMatrixAt(i,L.premultiply(M));
+    for(let k=0;k<7;k++){
+      e.set(1.78,k*2.24,0);q.setFromEuler(e);v.set(0,h-.1,0);sc.set(1,h*.52*.13,1);
+      L.compose(v,q,sc);leaves.setMatrixAt(li++,L.premultiply(M));
+    }
+    boxes.push({x:x,z:z,hw:.3,hd:.3});
+  });
+  [trunks,leaves].forEach(function(m){
+    m.castShadow=true;m.receiveShadow=true;m.instanceMatrix.needsUpdate=true;S.add(m);obs.push(m);
+  });
+})();
 
 /* ---------- wrecked vehicles ---------- */
 function wreck(x,z,rot){
@@ -1303,18 +1326,24 @@ wreck(2,-17,.28);wreck(-25,27,1.15);
 
 /* ---------- distant skyline / hills ---------- */
 (function horizon(){
+  const bl=[],hl=[];
   for(let i=0;i<26;i++){
     const a=i/26*6.283+0.1,r=95+rnd()*45;
     const w=6+rnd()*14,h=8+rnd()*30,d=6+rnd()*14;
-    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),MAT.far);
-    m.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r);
-    m.rotation.y=rnd()*3;S.add(m);
+    const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,rnd()*3,0));
+    bl.push(new THREE.Matrix4().compose(new THREE.Vector3(Math.cos(a)*r,h/2,Math.sin(a)*r),q,new THREE.Vector3(w,h,d)));
   }
+  const bm=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),MAT.far,bl.length);
+  bl.forEach(function(m,i){bm.setMatrixAt(i,m)});
+  bm.instanceMatrix.needsUpdate=true;S.add(bm);
   for(let i=0;i<7;i++){
     const a=i/7*6.283+.5,r=170+rnd()*40;
-    const m=new THREE.Mesh(new THREE.ConeGeometry(60+rnd()*40,20+rnd()*22,7),MAT.hill);
-    m.position.set(Math.cos(a)*r,0,Math.sin(a)*r);S.add(m);
+    const rr=60+rnd()*40,hh=20+rnd()*22;
+    hl.push(new THREE.Matrix4().compose(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r),new THREE.Quaternion(),new THREE.Vector3(rr,hh,rr)));
   }
+  const hm=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7),MAT.hill,hl.length);
+  hl.forEach(function(m,i){hm.setMatrixAt(i,m)});
+  hm.instanceMatrix.needsUpdate=true;S.add(hm);
   const mast=new THREE.Mesh(new THREE.CylinderGeometry(.25,.4,34,6),MAT.far);
   mast.position.set(-70,17,-78);S.add(mast);
 })();
@@ -1968,6 +1997,1485 @@ function botAI(b,dt){
 
 </script>
 <script>
+/* ===== CopyShader.js (three.js r128 examples/js) ===== */
+( function () {
+
+	/**
+ * Full-screen textured quad shader
+ */
+	var CopyShader = {
+		uniforms: {
+			'tDiffuse': {
+				value: null
+			},
+			'opacity': {
+				value: 1.0
+			}
+		},
+		vertexShader:
+  /* glsl */
+  `
+
+		varying vec2 vUv;
+
+		void main() {
+
+			vUv = uv;
+			gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+
+		}`,
+		fragmentShader:
+  /* glsl */
+  `
+
+		uniform float opacity;
+
+		uniform sampler2D tDiffuse;
+
+		varying vec2 vUv;
+
+		void main() {
+
+			vec4 texel = texture2D( tDiffuse, vUv );
+			gl_FragColor = opacity * texel;
+
+		}`
+	};
+
+	THREE.CopyShader = CopyShader;
+
+} )();
+
+/* ===== EffectComposer.js (three.js r128 examples/js) ===== */
+( function () {
+
+	class EffectComposer {
+
+		constructor( renderer, renderTarget ) {
+
+			this.renderer = renderer;
+
+			if ( renderTarget === undefined ) {
+
+				const parameters = {
+					minFilter: THREE.LinearFilter,
+					magFilter: THREE.LinearFilter,
+					format: THREE.RGBAFormat
+				};
+				const size = renderer.getSize( new THREE.Vector2() );
+				this._pixelRatio = renderer.getPixelRatio();
+				this._width = size.width;
+				this._height = size.height;
+				renderTarget = new THREE.WebGLRenderTarget( this._width * this._pixelRatio, this._height * this._pixelRatio, parameters );
+				renderTarget.texture.name = 'EffectComposer.rt1';
+
+			} else {
+
+				this._pixelRatio = 1;
+				this._width = renderTarget.width;
+				this._height = renderTarget.height;
+
+			}
+
+			this.renderTarget1 = renderTarget;
+			this.renderTarget2 = renderTarget.clone();
+			this.renderTarget2.texture.name = 'EffectComposer.rt2';
+			this.writeBuffer = this.renderTarget1;
+			this.readBuffer = this.renderTarget2;
+			this.renderToScreen = true;
+			this.passes = []; // dependencies
+
+			if ( THREE.CopyShader === undefined ) {
+
+				console.error( 'THREE.EffectComposer relies on THREE.CopyShader' );
+
+			}
+
+			if ( THREE.ShaderPass === undefined ) {
+
+				console.error( 'THREE.EffectComposer relies on THREE.ShaderPass' );
+
+			}
+
+			this.copyPass = new THREE.ShaderPass( THREE.CopyShader );
+			this.clock = new THREE.Clock();
+
+		}
+
+		swapBuffers() {
+
+			const tmp = this.readBuffer;
+			this.readBuffer = this.writeBuffer;
+			this.writeBuffer = tmp;
+
+		}
+
+		addPass( pass ) {
+
+			this.passes.push( pass );
+			pass.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
+
+		}
+
+		insertPass( pass, index ) {
+
+			this.passes.splice( index, 0, pass );
+			pass.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
+
+		}
+
+		removePass( pass ) {
+
+			const index = this.passes.indexOf( pass );
+
+			if ( index !== - 1 ) {
+
+				this.passes.splice( index, 1 );
+
+			}
+
+		}
+
+		isLastEnabledPass( passIndex ) {
+
+			for ( let i = passIndex + 1; i < this.passes.length; i ++ ) {
+
+				if ( this.passes[ i ].enabled ) {
+
+					return false;
+
+				}
+
+			}
+
+			return true;
+
+		}
+
+		render( deltaTime ) {
+
+			// deltaTime value is in seconds
+			if ( deltaTime === undefined ) {
+
+				deltaTime = this.clock.getDelta();
+
+			}
+
+			const currentRenderTarget = this.renderer.getRenderTarget();
+			let maskActive = false;
+
+			for ( let i = 0, il = this.passes.length; i < il; i ++ ) {
+
+				const pass = this.passes[ i ];
+				if ( pass.enabled === false ) continue;
+				pass.renderToScreen = this.renderToScreen && this.isLastEnabledPass( i );
+				pass.render( this.renderer, this.writeBuffer, this.readBuffer, deltaTime, maskActive );
+
+				if ( pass.needsSwap ) {
+
+					if ( maskActive ) {
+
+						const context = this.renderer.getContext();
+						const stencil = this.renderer.state.buffers.stencil; //context.stencilFunc( context.NOTEQUAL, 1, 0xffffffff );
+
+						stencil.setFunc( context.NOTEQUAL, 1, 0xffffffff );
+						this.copyPass.render( this.renderer, this.writeBuffer, this.readBuffer, deltaTime ); //context.stencilFunc( context.EQUAL, 1, 0xffffffff );
+
+						stencil.setFunc( context.EQUAL, 1, 0xffffffff );
+
+					}
+
+					this.swapBuffers();
+
+				}
+
+				if ( THREE.MaskPass !== undefined ) {
+
+					if ( pass instanceof THREE.MaskPass ) {
+
+						maskActive = true;
+
+					} else if ( pass instanceof THREE.ClearMaskPass ) {
+
+						maskActive = false;
+
+					}
+
+				}
+
+			}
+
+			this.renderer.setRenderTarget( currentRenderTarget );
+
+		}
+
+		reset( renderTarget ) {
+
+			if ( renderTarget === undefined ) {
+
+				const size = this.renderer.getSize( new THREE.Vector2() );
+				this._pixelRatio = this.renderer.getPixelRatio();
+				this._width = size.width;
+				this._height = size.height;
+				renderTarget = this.renderTarget1.clone();
+				renderTarget.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
+
+			}
+
+			this.renderTarget1.dispose();
+			this.renderTarget2.dispose();
+			this.renderTarget1 = renderTarget;
+			this.renderTarget2 = renderTarget.clone();
+			this.writeBuffer = this.renderTarget1;
+			this.readBuffer = this.renderTarget2;
+
+		}
+
+		setSize( width, height ) {
+
+			this._width = width;
+			this._height = height;
+			const effectiveWidth = this._width * this._pixelRatio;
+			const effectiveHeight = this._height * this._pixelRatio;
+			this.renderTarget1.setSize( effectiveWidth, effectiveHeight );
+			this.renderTarget2.setSize( effectiveWidth, effectiveHeight );
+
+			for ( let i = 0; i < this.passes.length; i ++ ) {
+
+				this.passes[ i ].setSize( effectiveWidth, effectiveHeight );
+
+			}
+
+		}
+
+		setPixelRatio( pixelRatio ) {
+
+			this._pixelRatio = pixelRatio;
+			this.setSize( this._width, this._height );
+
+		}
+
+	}
+
+	class Pass {
+
+		constructor() {
+
+			// if set to true, the pass is processed by the composer
+			this.enabled = true; // if set to true, the pass indicates to swap read and write buffer after rendering
+
+			this.needsSwap = true; // if set to true, the pass clears its buffer before rendering
+
+			this.clear = false; // if set to true, the result of the pass is rendered to screen. This is set automatically by EffectComposer.
+
+			this.renderToScreen = false;
+
+		}
+
+		setSize( ) {}
+
+		render( ) {
+
+			console.error( 'THREE.Pass: .render() must be implemented in derived pass.' );
+
+		}
+
+	} // Helper for passes that need to fill the viewport with a single quad.
+
+
+	const _camera = new THREE.OrthographicCamera( - 1, 1, 1, - 1, 0, 1 ); // https://github.com/mrdoob/three.js/pull/21358
+
+
+	const _geometry = new THREE.BufferGeometry();
+
+	_geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( [ - 1, 3, 0, - 1, - 1, 0, 3, - 1, 0 ], 3 ) );
+
+	_geometry.setAttribute( 'uv', new THREE.Float32BufferAttribute( [ 0, 2, 0, 0, 2, 0 ], 2 ) );
+
+	class FullScreenQuad {
+
+		constructor( material ) {
+
+			this._mesh = new THREE.Mesh( _geometry, material );
+
+		}
+
+		dispose() {
+
+			this._mesh.geometry.dispose();
+
+		}
+
+		render( renderer ) {
+
+			renderer.render( this._mesh, _camera );
+
+		}
+
+		get material() {
+
+			return this._mesh.material;
+
+		}
+
+		set material( value ) {
+
+			this._mesh.material = value;
+
+		}
+
+	}
+
+	THREE.EffectComposer = EffectComposer;
+	THREE.FullScreenQuad = FullScreenQuad;
+	THREE.Pass = Pass;
+
+} )();
+
+/* ===== RenderPass.js (three.js r128 examples/js) ===== */
+( function () {
+
+	class RenderPass extends THREE.Pass {
+
+		constructor( scene, camera, overrideMaterial, clearColor, clearAlpha ) {
+
+			super();
+			this.scene = scene;
+			this.camera = camera;
+			this.overrideMaterial = overrideMaterial;
+			this.clearColor = clearColor;
+			this.clearAlpha = clearAlpha !== undefined ? clearAlpha : 0;
+			this.clear = true;
+			this.clearDepth = false;
+			this.needsSwap = false;
+			this._oldClearColor = new THREE.Color();
+
+		}
+
+		render( renderer, writeBuffer, readBuffer
+			/*, deltaTime, maskActive */
+		) {
+
+			const oldAutoClear = renderer.autoClear;
+			renderer.autoClear = false;
+			let oldClearAlpha, oldOverrideMaterial;
+
+			if ( this.overrideMaterial !== undefined ) {
+
+				oldOverrideMaterial = this.scene.overrideMaterial;
+				this.scene.overrideMaterial = this.overrideMaterial;
+
+			}
+
+			if ( this.clearColor ) {
+
+				renderer.getClearColor( this._oldClearColor );
+				oldClearAlpha = renderer.getClearAlpha();
+				renderer.setClearColor( this.clearColor, this.clearAlpha );
+
+			}
+
+			if ( this.clearDepth ) {
+
+				renderer.clearDepth();
+
+			}
+
+			renderer.setRenderTarget( this.renderToScreen ? null : readBuffer ); // TODO: Avoid using autoClear properties, see https://github.com/mrdoob/three.js/pull/15571#issuecomment-465669600
+
+			if ( this.clear ) renderer.clear( renderer.autoClearColor, renderer.autoClearDepth, renderer.autoClearStencil );
+			renderer.render( this.scene, this.camera );
+
+			if ( this.clearColor ) {
+
+				renderer.setClearColor( this._oldClearColor, oldClearAlpha );
+
+			}
+
+			if ( this.overrideMaterial !== undefined ) {
+
+				this.scene.overrideMaterial = oldOverrideMaterial;
+
+			}
+
+			renderer.autoClear = oldAutoClear;
+
+		}
+
+	}
+
+	THREE.RenderPass = RenderPass;
+
+} )();
+
+/* ===== ShaderPass.js (three.js r128 examples/js) ===== */
+( function () {
+
+	class ShaderPass extends THREE.Pass {
+
+		constructor( shader, textureID ) {
+
+			super();
+			this.textureID = textureID !== undefined ? textureID : 'tDiffuse';
+
+			if ( shader instanceof THREE.ShaderMaterial ) {
+
+				this.uniforms = shader.uniforms;
+				this.material = shader;
+
+			} else if ( shader ) {
+
+				this.uniforms = THREE.UniformsUtils.clone( shader.uniforms );
+				this.material = new THREE.ShaderMaterial( {
+					defines: Object.assign( {}, shader.defines ),
+					uniforms: this.uniforms,
+					vertexShader: shader.vertexShader,
+					fragmentShader: shader.fragmentShader
+				} );
+
+			}
+
+			this.fsQuad = new THREE.FullScreenQuad( this.material );
+
+		}
+
+		render( renderer, writeBuffer, readBuffer
+			/*, deltaTime, maskActive */
+		) {
+
+			if ( this.uniforms[ this.textureID ] ) {
+
+				this.uniforms[ this.textureID ].value = readBuffer.texture;
+
+			}
+
+			this.fsQuad.material = this.material;
+
+			if ( this.renderToScreen ) {
+
+				renderer.setRenderTarget( null );
+				this.fsQuad.render( renderer );
+
+			} else {
+
+				renderer.setRenderTarget( writeBuffer ); // TODO: Avoid using autoClear properties, see https://github.com/mrdoob/three.js/pull/15571#issuecomment-465669600
+
+				if ( this.clear ) renderer.clear( renderer.autoClearColor, renderer.autoClearDepth, renderer.autoClearStencil );
+				this.fsQuad.render( renderer );
+
+			}
+
+		}
+
+	}
+
+	THREE.ShaderPass = ShaderPass;
+
+} )();
+
+/* ===== LuminosityHighPassShader.js (three.js r128 examples/js) ===== */
+( function () {
+
+	/**
+ * Luminosity
+ * http://en.wikipedia.org/wiki/Luminosity
+ */
+
+	const LuminosityHighPassShader = {
+		shaderID: 'luminosityHighPass',
+		uniforms: {
+			'tDiffuse': {
+				value: null
+			},
+			'luminosityThreshold': {
+				value: 1.0
+			},
+			'smoothWidth': {
+				value: 1.0
+			},
+			'defaultColor': {
+				value: new THREE.Color( 0x000000 )
+			},
+			'defaultOpacity': {
+				value: 0.0
+			}
+		},
+		vertexShader:
+  /* glsl */
+  `
+
+		varying vec2 vUv;
+
+		void main() {
+
+			vUv = uv;
+
+			gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+
+		}`,
+		fragmentShader:
+  /* glsl */
+  `
+
+		uniform sampler2D tDiffuse;
+		uniform vec3 defaultColor;
+		uniform float defaultOpacity;
+		uniform float luminosityThreshold;
+		uniform float smoothWidth;
+
+		varying vec2 vUv;
+
+		void main() {
+
+			vec4 texel = texture2D( tDiffuse, vUv );
+
+			vec3 luma = vec3( 0.299, 0.587, 0.114 );
+
+			float v = dot( texel.xyz, luma );
+
+			vec4 outputColor = vec4( defaultColor.rgb, defaultOpacity );
+
+			float alpha = smoothstep( luminosityThreshold, luminosityThreshold + smoothWidth, v );
+
+			gl_FragColor = mix( outputColor, texel, alpha );
+
+		}`
+	};
+
+	THREE.LuminosityHighPassShader = LuminosityHighPassShader;
+
+} )();
+
+/* ===== UnrealBloomPass.js (three.js r128 examples/js) ===== */
+( function () {
+
+	/**
+ * UnrealBloomPass is inspired by the bloom pass of Unreal Engine. It creates a
+ * mip map chain of bloom textures and blurs them with different radii. Because
+ * of the weighted combination of mips, and because larger blurs are done on
+ * higher mips, this effect provides good quality and performance.
+ *
+ * Reference:
+ * - https://docs.unrealengine.com/latest/INT/Engine/Rendering/PostProcessEffects/Bloom/
+ */
+
+	class UnrealBloomPass extends THREE.Pass {
+
+		constructor( resolution, strength, radius, threshold ) {
+
+			super();
+			this.strength = strength !== undefined ? strength : 1;
+			this.radius = radius;
+			this.threshold = threshold;
+			this.resolution = resolution !== undefined ? new THREE.Vector2( resolution.x, resolution.y ) : new THREE.Vector2( 256, 256 ); // create color only once here, reuse it later inside the render function
+
+			this.clearColor = new THREE.Color( 0, 0, 0 ); // render targets
+
+			const pars = {
+				minFilter: THREE.LinearFilter,
+				magFilter: THREE.LinearFilter,
+				format: THREE.RGBAFormat
+			};
+			this.renderTargetsHorizontal = [];
+			this.renderTargetsVertical = [];
+			this.nMips = 5;
+			let resx = Math.round( this.resolution.x / 2 );
+			let resy = Math.round( this.resolution.y / 2 );
+			this.renderTargetBright = new THREE.WebGLRenderTarget( resx, resy, pars );
+			this.renderTargetBright.texture.name = 'UnrealBloomPass.bright';
+			this.renderTargetBright.texture.generateMipmaps = false;
+
+			for ( let i = 0; i < this.nMips; i ++ ) {
+
+				const renderTargetHorizonal = new THREE.WebGLRenderTarget( resx, resy, pars );
+				renderTargetHorizonal.texture.name = 'UnrealBloomPass.h' + i;
+				renderTargetHorizonal.texture.generateMipmaps = false;
+				this.renderTargetsHorizontal.push( renderTargetHorizonal );
+				const renderTargetVertical = new THREE.WebGLRenderTarget( resx, resy, pars );
+				renderTargetVertical.texture.name = 'UnrealBloomPass.v' + i;
+				renderTargetVertical.texture.generateMipmaps = false;
+				this.renderTargetsVertical.push( renderTargetVertical );
+				resx = Math.round( resx / 2 );
+				resy = Math.round( resy / 2 );
+
+			} // luminosity high pass material
+
+
+			if ( THREE.LuminosityHighPassShader === undefined ) console.error( 'THREE.UnrealBloomPass relies on THREE.LuminosityHighPassShader' );
+			const highPassShader = THREE.LuminosityHighPassShader;
+			this.highPassUniforms = THREE.UniformsUtils.clone( highPassShader.uniforms );
+			this.highPassUniforms[ 'luminosityThreshold' ].value = threshold;
+			this.highPassUniforms[ 'smoothWidth' ].value = 0.01;
+			this.materialHighPassFilter = new THREE.ShaderMaterial( {
+				uniforms: this.highPassUniforms,
+				vertexShader: highPassShader.vertexShader,
+				fragmentShader: highPassShader.fragmentShader,
+				defines: {}
+			} ); // Gaussian Blur Materials
+
+			this.separableBlurMaterials = [];
+			const kernelSizeArray = [ 3, 5, 7, 9, 11 ];
+			resx = Math.round( this.resolution.x / 2 );
+			resy = Math.round( this.resolution.y / 2 );
+
+			for ( let i = 0; i < this.nMips; i ++ ) {
+
+				this.separableBlurMaterials.push( this.getSeperableBlurMaterial( kernelSizeArray[ i ] ) );
+				this.separableBlurMaterials[ i ].uniforms[ 'texSize' ].value = new THREE.Vector2( resx, resy );
+				resx = Math.round( resx / 2 );
+				resy = Math.round( resy / 2 );
+
+			} // Composite material
+
+
+			this.compositeMaterial = this.getCompositeMaterial( this.nMips );
+			this.compositeMaterial.uniforms[ 'blurTexture1' ].value = this.renderTargetsVertical[ 0 ].texture;
+			this.compositeMaterial.uniforms[ 'blurTexture2' ].value = this.renderTargetsVertical[ 1 ].texture;
+			this.compositeMaterial.uniforms[ 'blurTexture3' ].value = this.renderTargetsVertical[ 2 ].texture;
+			this.compositeMaterial.uniforms[ 'blurTexture4' ].value = this.renderTargetsVertical[ 3 ].texture;
+			this.compositeMaterial.uniforms[ 'blurTexture5' ].value = this.renderTargetsVertical[ 4 ].texture;
+			this.compositeMaterial.uniforms[ 'bloomStrength' ].value = strength;
+			this.compositeMaterial.uniforms[ 'bloomRadius' ].value = 0.1;
+			this.compositeMaterial.needsUpdate = true;
+			const bloomFactors = [ 1.0, 0.8, 0.6, 0.4, 0.2 ];
+			this.compositeMaterial.uniforms[ 'bloomFactors' ].value = bloomFactors;
+			this.bloomTintColors = [ new THREE.Vector3( 1, 1, 1 ), new THREE.Vector3( 1, 1, 1 ), new THREE.Vector3( 1, 1, 1 ), new THREE.Vector3( 1, 1, 1 ), new THREE.Vector3( 1, 1, 1 ) ];
+			this.compositeMaterial.uniforms[ 'bloomTintColors' ].value = this.bloomTintColors; // copy material
+
+			if ( THREE.CopyShader === undefined ) {
+
+				console.error( 'THREE.UnrealBloomPass relies on THREE.CopyShader' );
+
+			}
+
+			const copyShader = THREE.CopyShader;
+			this.copyUniforms = THREE.UniformsUtils.clone( copyShader.uniforms );
+			this.copyUniforms[ 'opacity' ].value = 1.0;
+			this.materialCopy = new THREE.ShaderMaterial( {
+				uniforms: this.copyUniforms,
+				vertexShader: copyShader.vertexShader,
+				fragmentShader: copyShader.fragmentShader,
+				blending: THREE.AdditiveBlending,
+				depthTest: false,
+				depthWrite: false,
+				transparent: true
+			} );
+			this.enabled = true;
+			this.needsSwap = false;
+			this._oldClearColor = new THREE.Color();
+			this.oldClearAlpha = 1;
+			this.basic = new THREE.MeshBasicMaterial();
+			this.fsQuad = new THREE.FullScreenQuad( null );
+
+		}
+
+		dispose() {
+
+			for ( let i = 0; i < this.renderTargetsHorizontal.length; i ++ ) {
+
+				this.renderTargetsHorizontal[ i ].dispose();
+
+			}
+
+			for ( let i = 0; i < this.renderTargetsVertical.length; i ++ ) {
+
+				this.renderTargetsVertical[ i ].dispose();
+
+			}
+
+			this.renderTargetBright.dispose();
+
+		}
+
+		setSize( width, height ) {
+
+			let resx = Math.round( width / 2 );
+			let resy = Math.round( height / 2 );
+			this.renderTargetBright.setSize( resx, resy );
+
+			for ( let i = 0; i < this.nMips; i ++ ) {
+
+				this.renderTargetsHorizontal[ i ].setSize( resx, resy );
+				this.renderTargetsVertical[ i ].setSize( resx, resy );
+				this.separableBlurMaterials[ i ].uniforms[ 'texSize' ].value = new THREE.Vector2( resx, resy );
+				resx = Math.round( resx / 2 );
+				resy = Math.round( resy / 2 );
+
+			}
+
+		}
+
+		render( renderer, writeBuffer, readBuffer, deltaTime, maskActive ) {
+
+			renderer.getClearColor( this._oldClearColor );
+			this.oldClearAlpha = renderer.getClearAlpha();
+			const oldAutoClear = renderer.autoClear;
+			renderer.autoClear = false;
+			renderer.setClearColor( this.clearColor, 0 );
+			if ( maskActive ) renderer.state.buffers.stencil.setTest( false ); // Render input to screen
+
+			if ( this.renderToScreen ) {
+
+				this.fsQuad.material = this.basic;
+				this.basic.map = readBuffer.texture;
+				renderer.setRenderTarget( null );
+				renderer.clear();
+				this.fsQuad.render( renderer );
+
+			} // 1. Extract Bright Areas
+
+
+			this.highPassUniforms[ 'tDiffuse' ].value = readBuffer.texture;
+			this.highPassUniforms[ 'luminosityThreshold' ].value = this.threshold;
+			this.fsQuad.material = this.materialHighPassFilter;
+			renderer.setRenderTarget( this.renderTargetBright );
+			renderer.clear();
+			this.fsQuad.render( renderer ); // 2. Blur All the mips progressively
+
+			let inputRenderTarget = this.renderTargetBright;
+
+			for ( let i = 0; i < this.nMips; i ++ ) {
+
+				this.fsQuad.material = this.separableBlurMaterials[ i ];
+				this.separableBlurMaterials[ i ].uniforms[ 'colorTexture' ].value = inputRenderTarget.texture;
+				this.separableBlurMaterials[ i ].uniforms[ 'direction' ].value = UnrealBloomPass.BlurDirectionX;
+				renderer.setRenderTarget( this.renderTargetsHorizontal[ i ] );
+				renderer.clear();
+				this.fsQuad.render( renderer );
+				this.separableBlurMaterials[ i ].uniforms[ 'colorTexture' ].value = this.renderTargetsHorizontal[ i ].texture;
+				this.separableBlurMaterials[ i ].uniforms[ 'direction' ].value = UnrealBloomPass.BlurDirectionY;
+				renderer.setRenderTarget( this.renderTargetsVertical[ i ] );
+				renderer.clear();
+				this.fsQuad.render( renderer );
+				inputRenderTarget = this.renderTargetsVertical[ i ];
+
+			} // Composite All the mips
+
+
+			this.fsQuad.material = this.compositeMaterial;
+			this.compositeMaterial.uniforms[ 'bloomStrength' ].value = this.strength;
+			this.compositeMaterial.uniforms[ 'bloomRadius' ].value = this.radius;
+			this.compositeMaterial.uniforms[ 'bloomTintColors' ].value = this.bloomTintColors;
+			renderer.setRenderTarget( this.renderTargetsHorizontal[ 0 ] );
+			renderer.clear();
+			this.fsQuad.render( renderer ); // Blend it additively over the input texture
+
+			this.fsQuad.material = this.materialCopy;
+			this.copyUniforms[ 'tDiffuse' ].value = this.renderTargetsHorizontal[ 0 ].texture;
+			if ( maskActive ) renderer.state.buffers.stencil.setTest( true );
+
+			if ( this.renderToScreen ) {
+
+				renderer.setRenderTarget( null );
+				this.fsQuad.render( renderer );
+
+			} else {
+
+				renderer.setRenderTarget( readBuffer );
+				this.fsQuad.render( renderer );
+
+			} // Restore renderer settings
+
+
+			renderer.setClearColor( this._oldClearColor, this.oldClearAlpha );
+			renderer.autoClear = oldAutoClear;
+
+		}
+
+		getSeperableBlurMaterial( kernelRadius ) {
+
+			return new THREE.ShaderMaterial( {
+				defines: {
+					'KERNEL_RADIUS': kernelRadius,
+					'SIGMA': kernelRadius
+				},
+				uniforms: {
+					'colorTexture': {
+						value: null
+					},
+					'texSize': {
+						value: new THREE.Vector2( 0.5, 0.5 )
+					},
+					'direction': {
+						value: new THREE.Vector2( 0.5, 0.5 )
+					}
+				},
+				vertexShader: `varying vec2 vUv;
+				void main() {
+					vUv = uv;
+					gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+				}`,
+				fragmentShader: `#include <common>
+				varying vec2 vUv;
+				uniform sampler2D colorTexture;
+				uniform vec2 texSize;
+				uniform vec2 direction;
+
+				float gaussianPdf(in float x, in float sigma) {
+					return 0.39894 * exp( -0.5 * x * x/( sigma * sigma))/sigma;
+				}
+				void main() {
+					vec2 invSize = 1.0 / texSize;
+					float fSigma = float(SIGMA);
+					float weightSum = gaussianPdf(0.0, fSigma);
+					vec3 diffuseSum = texture2D( colorTexture, vUv).rgb * weightSum;
+					for( int i = 1; i < KERNEL_RADIUS; i ++ ) {
+						float x = float(i);
+						float w = gaussianPdf(x, fSigma);
+						vec2 uvOffset = direction * invSize * x;
+						vec3 sample1 = texture2D( colorTexture, vUv + uvOffset).rgb;
+						vec3 sample2 = texture2D( colorTexture, vUv - uvOffset).rgb;
+						diffuseSum += (sample1 + sample2) * w;
+						weightSum += 2.0 * w;
+					}
+					gl_FragColor = vec4(diffuseSum/weightSum, 1.0);
+				}`
+			} );
+
+		}
+
+		getCompositeMaterial( nMips ) {
+
+			return new THREE.ShaderMaterial( {
+				defines: {
+					'NUM_MIPS': nMips
+				},
+				uniforms: {
+					'blurTexture1': {
+						value: null
+					},
+					'blurTexture2': {
+						value: null
+					},
+					'blurTexture3': {
+						value: null
+					},
+					'blurTexture4': {
+						value: null
+					},
+					'blurTexture5': {
+						value: null
+					},
+					'dirtTexture': {
+						value: null
+					},
+					'bloomStrength': {
+						value: 1.0
+					},
+					'bloomFactors': {
+						value: null
+					},
+					'bloomTintColors': {
+						value: null
+					},
+					'bloomRadius': {
+						value: 0.0
+					}
+				},
+				vertexShader: `varying vec2 vUv;
+				void main() {
+					vUv = uv;
+					gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+				}`,
+				fragmentShader: `varying vec2 vUv;
+				uniform sampler2D blurTexture1;
+				uniform sampler2D blurTexture2;
+				uniform sampler2D blurTexture3;
+				uniform sampler2D blurTexture4;
+				uniform sampler2D blurTexture5;
+				uniform sampler2D dirtTexture;
+				uniform float bloomStrength;
+				uniform float bloomRadius;
+				uniform float bloomFactors[NUM_MIPS];
+				uniform vec3 bloomTintColors[NUM_MIPS];
+
+				float lerpBloomFactor(const in float factor) {
+					float mirrorFactor = 1.2 - factor;
+					return mix(factor, mirrorFactor, bloomRadius);
+				}
+
+				void main() {
+					gl_FragColor = bloomStrength * ( lerpBloomFactor(bloomFactors[0]) * vec4(bloomTintColors[0], 1.0) * texture2D(blurTexture1, vUv) +
+						lerpBloomFactor(bloomFactors[1]) * vec4(bloomTintColors[1], 1.0) * texture2D(blurTexture2, vUv) +
+						lerpBloomFactor(bloomFactors[2]) * vec4(bloomTintColors[2], 1.0) * texture2D(blurTexture3, vUv) +
+						lerpBloomFactor(bloomFactors[3]) * vec4(bloomTintColors[3], 1.0) * texture2D(blurTexture4, vUv) +
+						lerpBloomFactor(bloomFactors[4]) * vec4(bloomTintColors[4], 1.0) * texture2D(blurTexture5, vUv) );
+				}`
+			} );
+
+		}
+
+	}
+
+	UnrealBloomPass.BlurDirectionX = new THREE.Vector2( 1.0, 0.0 );
+	UnrealBloomPass.BlurDirectionY = new THREE.Vector2( 0.0, 1.0 );
+
+	THREE.UnrealBloomPass = UnrealBloomPass;
+
+} )();
+
+/* ===== Reflector.js (three.js r128 examples/js) ===== */
+( function () {
+
+	class Reflector extends THREE.Mesh {
+
+		constructor( geometry, options = {} ) {
+
+			super( geometry );
+			this.type = 'Reflector';
+			const scope = this;
+			const color = options.color !== undefined ? new THREE.Color( options.color ) : new THREE.Color( 0x7F7F7F );
+			const textureWidth = options.textureWidth || 512;
+			const textureHeight = options.textureHeight || 512;
+			const clipBias = options.clipBias || 0;
+			const shader = options.shader || Reflector.ReflectorShader; //
+
+			const reflectorPlane = new THREE.Plane();
+			const normal = new THREE.Vector3();
+			const reflectorWorldPosition = new THREE.Vector3();
+			const cameraWorldPosition = new THREE.Vector3();
+			const rotationMatrix = new THREE.Matrix4();
+			const lookAtPosition = new THREE.Vector3( 0, 0, - 1 );
+			const clipPlane = new THREE.Vector4();
+			const view = new THREE.Vector3();
+			const target = new THREE.Vector3();
+			const q = new THREE.Vector4();
+			const textureMatrix = new THREE.Matrix4();
+			const virtualCamera = new THREE.PerspectiveCamera();
+			const parameters = {
+				minFilter: THREE.LinearFilter,
+				magFilter: THREE.LinearFilter,
+				format: THREE.RGBFormat
+			};
+			const renderTarget = new THREE.WebGLRenderTarget( textureWidth, textureHeight, parameters );
+
+			if ( ! THREE.MathUtils.isPowerOfTwo( textureWidth ) || ! THREE.MathUtils.isPowerOfTwo( textureHeight ) ) {
+
+				renderTarget.texture.generateMipmaps = false;
+
+			}
+
+			const material = new THREE.ShaderMaterial( {
+				uniforms: THREE.UniformsUtils.clone( shader.uniforms ),
+				fragmentShader: shader.fragmentShader,
+				vertexShader: shader.vertexShader
+			} );
+			material.uniforms[ 'tDiffuse' ].value = renderTarget.texture;
+			material.uniforms[ 'color' ].value = color;
+			material.uniforms[ 'textureMatrix' ].value = textureMatrix;
+			this.material = material;
+
+			this.onBeforeRender = function ( renderer, scene, camera ) {
+
+				reflectorWorldPosition.setFromMatrixPosition( scope.matrixWorld );
+				cameraWorldPosition.setFromMatrixPosition( camera.matrixWorld );
+				rotationMatrix.extractRotation( scope.matrixWorld );
+				normal.set( 0, 0, 1 );
+				normal.applyMatrix4( rotationMatrix );
+				view.subVectors( reflectorWorldPosition, cameraWorldPosition ); // Avoid rendering when reflector is facing away
+
+				if ( view.dot( normal ) > 0 ) return;
+				view.reflect( normal ).negate();
+				view.add( reflectorWorldPosition );
+				rotationMatrix.extractRotation( camera.matrixWorld );
+				lookAtPosition.set( 0, 0, - 1 );
+				lookAtPosition.applyMatrix4( rotationMatrix );
+				lookAtPosition.add( cameraWorldPosition );
+				target.subVectors( reflectorWorldPosition, lookAtPosition );
+				target.reflect( normal ).negate();
+				target.add( reflectorWorldPosition );
+				virtualCamera.position.copy( view );
+				virtualCamera.up.set( 0, 1, 0 );
+				virtualCamera.up.applyMatrix4( rotationMatrix );
+				virtualCamera.up.reflect( normal );
+				virtualCamera.lookAt( target );
+				virtualCamera.far = camera.far; // Used in WebGLBackground
+
+				virtualCamera.updateMatrixWorld();
+				virtualCamera.projectionMatrix.copy( camera.projectionMatrix ); // Update the texture matrix
+
+				textureMatrix.set( 0.5, 0.0, 0.0, 0.5, 0.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 0.5, 0.0, 0.0, 0.0, 1.0 );
+				textureMatrix.multiply( virtualCamera.projectionMatrix );
+				textureMatrix.multiply( virtualCamera.matrixWorldInverse );
+				textureMatrix.multiply( scope.matrixWorld ); // Now update projection matrix with new clip plane, implementing code from: http://www.terathon.com/code/oblique.html
+				// Paper explaining this technique: http://www.terathon.com/lengyel/Lengyel-Oblique.pdf
+
+				reflectorPlane.setFromNormalAndCoplanarPoint( normal, reflectorWorldPosition );
+				reflectorPlane.applyMatrix4( virtualCamera.matrixWorldInverse );
+				clipPlane.set( reflectorPlane.normal.x, reflectorPlane.normal.y, reflectorPlane.normal.z, reflectorPlane.constant );
+				const projectionMatrix = virtualCamera.projectionMatrix;
+				q.x = ( Math.sign( clipPlane.x ) + projectionMatrix.elements[ 8 ] ) / projectionMatrix.elements[ 0 ];
+				q.y = ( Math.sign( clipPlane.y ) + projectionMatrix.elements[ 9 ] ) / projectionMatrix.elements[ 5 ];
+				q.z = - 1.0;
+				q.w = ( 1.0 + projectionMatrix.elements[ 10 ] ) / projectionMatrix.elements[ 14 ]; // Calculate the scaled plane vector
+
+				clipPlane.multiplyScalar( 2.0 / clipPlane.dot( q ) ); // Replacing the third row of the projection matrix
+
+				projectionMatrix.elements[ 2 ] = clipPlane.x;
+				projectionMatrix.elements[ 6 ] = clipPlane.y;
+				projectionMatrix.elements[ 10 ] = clipPlane.z + 1.0 - clipBias;
+				projectionMatrix.elements[ 14 ] = clipPlane.w; // Render
+
+				renderTarget.texture.encoding = renderer.outputEncoding;
+				scope.visible = false;
+				const currentRenderTarget = renderer.getRenderTarget();
+				const currentXrEnabled = renderer.xr.enabled;
+				const currentShadowAutoUpdate = renderer.shadowMap.autoUpdate;
+				renderer.xr.enabled = false; // Avoid camera modification
+
+				renderer.shadowMap.autoUpdate = false; // Avoid re-computing shadows
+
+				renderer.setRenderTarget( renderTarget );
+				renderer.state.buffers.depth.setMask( true ); // make sure the depth buffer is writable so it can be properly cleared, see #18897
+
+				if ( renderer.autoClear === false ) renderer.clear();
+				renderer.render( scene, virtualCamera );
+				renderer.xr.enabled = currentXrEnabled;
+				renderer.shadowMap.autoUpdate = currentShadowAutoUpdate;
+				renderer.setRenderTarget( currentRenderTarget ); // Restore viewport
+
+				const viewport = camera.viewport;
+
+				if ( viewport !== undefined ) {
+
+					renderer.state.viewport( viewport );
+
+				}
+
+				scope.visible = true;
+
+			};
+
+			this.getRenderTarget = function () {
+
+				return renderTarget;
+
+			};
+
+		}
+
+	}
+
+	Reflector.prototype.isReflector = true;
+	Reflector.ReflectorShader = {
+		uniforms: {
+			'color': {
+				value: null
+			},
+			'tDiffuse': {
+				value: null
+			},
+			'textureMatrix': {
+				value: null
+			}
+		},
+		vertexShader:
+  /* glsl */
+  `
+		uniform mat4 textureMatrix;
+		varying vec4 vUv;
+
+		void main() {
+
+			vUv = textureMatrix * vec4( position, 1.0 );
+
+			gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+
+		}`,
+		fragmentShader:
+  /* glsl */
+  `
+		uniform vec3 color;
+		uniform sampler2D tDiffuse;
+		varying vec4 vUv;
+
+		float blendOverlay( float base, float blend ) {
+
+			return( base < 0.5 ? ( 2.0 * base * blend ) : ( 1.0 - 2.0 * ( 1.0 - base ) * ( 1.0 - blend ) ) );
+
+		}
+
+		vec3 blendOverlay( vec3 base, vec3 blend ) {
+
+			return vec3( blendOverlay( base.r, blend.r ), blendOverlay( base.g, blend.g ), blendOverlay( base.b, blend.b ) );
+
+		}
+
+		void main() {
+
+			vec4 base = texture2DProj( tDiffuse, vUv );
+			gl_FragColor = vec4( blendOverlay( base.rgb, color ), 1.0 );
+
+		}`
+	};
+
+	THREE.Reflector = Reflector;
+
+} )();
+
+/* ===== gx.js ===== */
+/* =============================================================================
+   GX — Arena Strike graphics upgrade (v2.0)
+   1) PBR        : normal + roughness maps built from the game's own canvases,
+                   plus an image-based-lighting environment (PMREM) so metal
+                   and glass actually reflect the sky.
+   2) INSTANCING : palms, rocks, sandbags, barrels, crates and the skyline are
+                   drawn with InstancedMesh (one draw call each).
+   3) PLANAR REF : a real mirror-camera reflection on the oasis pool surface.
+   4) BLOOM      : UnrealBloom post pass, so neon signs, lamps and the sun glow.
+   5) VOLUMETRIC : screen-space sun shafts through the dust, fading out when the
+                   sun is hidden behind geometry.
+   6) GRADING    : contrast / saturation / warm tint / vignette / film grain.
+   Everything switches off from Settings -> الجرافيك -> خفيف.
+   ========================================================================== */
+var GX=(function(){
+'use strict';
+var HI=true;
+try{if(typeof St!=='undefined'&&St.cfg&&St.cfg.q==='low')HI=false}catch(e){}
+var on=HI, refl=null, rippleTex=null, composer=null, bloom=null, gpass=null, scene=null;
+var SUN_DIR=new THREE.Vector3(150,138,86).normalize();
+var RCX=new THREE.Raycaster(), _v=new THREE.Vector3(), _n=new THREE.Vector3();
+var sunUV={x:.5,y:.72}, sunVis=0, frameNo=0;
+
+/* ---------------------------------------------------------------- 1. PBR --- */
+function normalFromCanvas(src,strength){
+  var w=src.width,h=src.height;
+  var sd=src.getContext('2d').getImageData(0,0,w,h).data;
+  var lum=new Float32Array(w*h),i,j;
+  for(i=0,j=0;i<sd.length;i+=4,j++)lum[j]=(sd[i]*.299+sd[i+1]*.587+sd[i+2]*.114)/255;
+  var out=document.createElement('canvas');out.width=w;out.height=h;
+  var oc=out.getContext('2d'),img=oc.createImageData(w,h),d=img.data;
+  var s=strength||2;
+  function L(x,y){x=(x+w)%w;y=(y+h)%h;return lum[y*w+x]}
+  for(var y=0;y<h;y++){
+    for(var x=0;x<w;x++){
+      var dx=(L(x+1,y)-L(x-1,y))*s, dy=(L(x,y+1)-L(x,y-1))*s;
+      var nx=-dx, ny=-dy, nz=1;
+      var len=Math.sqrt(nx*nx+ny*ny+nz*nz);
+      var k=(y*w+x)*4;
+      d[k]=Math.round((nx/len*.5+.5)*255);
+      d[k+1]=Math.round((ny/len*.5+.5)*255);
+      d[k+2]=Math.round((nz/len*.5+.5)*255);
+      d[k+3]=255;
+    }
+  }
+  oc.putImageData(img,0,0);
+  return out;
+}
+function roughFromNoise(w,h,lo,hi){
+  var c=cv2d(w,h),x=c.getContext('2d');
+  x.fillStyle='#808080';x.fillRect(0,0,w,h);
+  for(var i=0;i<w*h/9;i++){
+    var v=Math.round(lo+Math.random()*(hi-lo));
+    x.fillStyle='rgb('+v+','+v+','+v+')';
+    x.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*3,1+Math.random()*3);
+  }
+  return c;
+}
+function nrm(canvas,rep,strength){
+  var t=tex(normalFromCanvas(canvas,strength),rep,rep,true);
+  return t;
+}
+function envCanvas(){
+  var c=cv2d(512,256),x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,0,256);
+  g.addColorStop(0,'#0d2140');g.addColorStop(.34,'#2f5c8e');g.addColorStop(.5,'#8fb0cd');
+  g.addColorStop(.58,'#dccfb4');g.addColorStop(.72,'#c9b492');g.addColorStop(1,'#8e7a5c');
+  x.fillStyle=g;x.fillRect(0,0,512,256);
+  var s=x.createRadialGradient(392,74,0,392,74,70);
+  s.addColorStop(0,'rgba(255,252,232,1)');s.addColorStop(.3,'rgba(255,226,168,.7)');
+  s.addColorStop(1,'rgba(255,220,160,0)');
+  x.fillStyle=s;x.fillRect(0,0,512,256);
+  return c;
+}
+function upgradeMaterials(){
+  var sandN=nrm(sandBumpCanvas(),42,2.6);
+  MAT.sand.normalMap=sandN;
+  MAT.sand.normalScale=new THREE.Vector2(1.15,1.15);
+  MAT.sand.bumpMap=null;
+  MAT.sand.roughnessMap=tex(roughFromNoise(128,128,214,255),42,42,true);
+  MAT.sand.envMapIntensity=.30;
+
+  var stuccoN=nrm(stuccoCanvas('#b6a68a'),2,1.5);
+  [MAT.stucco,MAT.stucco2,MAT.concrete].forEach(function(m){
+    m.normalMap=stuccoN;
+    m.normalScale=new THREE.Vector2(.55,.55);
+    m.envMapIntensity=.35;
+  });
+  MAT.wood.normalMap=nrm(woodCanvas(),1,1.7);
+  MAT.wood.normalScale=new THREE.Vector2(.7,.7);
+  MAT.wood.roughnessMap=tex(roughFromNoise(128,128,150,235),1,1,true);
+  MAT.wood.envMapIntensity=.4;
+  MAT.rust.normalMap=nrm(rustCanvas(),1,1.9);
+  MAT.rust.normalScale=new THREE.Vector2(.85,.85);
+  MAT.rust.metalnessMap=tex(roughFromNoise(128,128,110,220),1,1,true);
+  MAT.rust.envMapIntensity=.85;
+  MAT.burlap.normalMap=nrm(burlapCanvas(),1,2.2);
+  MAT.burlap.normalScale=new THREE.Vector2(1,1);
+  MAT.rock.normalMap=nrm(roughFromNoise(128,128,40,210),1,1);
+  MAT.rock.normalScale=new THREE.Vector2(.6,.6);
+  MAT.rock.envMapIntensity=.5;
+  MAT.charred.envMapIntensity=.55;
+  MAT.trunk.envMapIntensity=.25;
+  MAT.leaf.envMapIntensity=.2;
+
+  /* glass becomes a real physical material: clear coat + metal + env reflection */
+  MAT.glass.dispose();
+  MAT.glass=new THREE.MeshPhysicalMaterial({
+    color:sRGB(0x16242e),roughness:.09,metalness:.55,
+    clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.35
+  });
+
+  /* image based lighting */
+  try{
+    var pm=new THREE.PMREMGenerator(R);pm.compileEquirectangularShader();
+    var et=new THREE.CanvasTexture(envCanvas());
+    et.mapping=THREE.EquirectangularReflectionMapping;
+    et.encoding=THREE.sRGBEncoding;
+    var env=pm.fromEquirectangular(et);
+    S.environment=env.texture;
+    pm.dispose();et.dispose();
+  }catch(e){if(window.console)console.warn('GX env',e)}
+}
+
+/* --------------------------------------------------- 2. planar reflection --- */
+function buildPool(){
+  if(!THREE.Reflector)return;
+  var cx=34,cz=33,RAD=6.2;
+  var bed=new THREE.Mesh(new THREE.CircleGeometry(RAD+.35,48),
+    new THREE.MeshStandardMaterial({color:sRGB(0x141f22),roughness:.28,metalness:.15,envMapIntensity:.7}));
+  bed.rotation.x=-Math.PI/2;bed.position.set(cx,.02,cz);bed.receiveShadow=true;S.add(bed);
+
+  refl=new THREE.Reflector(new THREE.CircleGeometry(RAD,56),{
+    clipBias:.004,
+    textureWidth:MOBILE?384:768,
+    textureHeight:MOBILE?384:768,
+    color:0x3c4c56
+  });
+  refl.rotation.x=-Math.PI/2;
+  refl.position.set(cx,.055,cz);
+  S.add(refl);
+
+  if(MOBILE){
+    var obr=refl.onBeforeRender,n=0;
+    refl.onBeforeRender=function(r2,s2,c2,g2,m2,gr2){
+      if((n++&1)===0)obr.call(this,r2,s2,c2,g2,m2,gr2);
+    };
+  }
+
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(RAD+.22,.5,7,44),MAT.rock);
+  rim.rotation.x=Math.PI/2;rim.position.set(cx,.06,cz);
+  rim.castShadow=true;rim.receiveShadow=true;S.add(rim);
+
+  /* faint moving ripples over the mirror */
+  var rc=cv2d(256,256),rx=rc.getContext('2d');
+  rx.clearRect(0,0,256,256);
+  for(var i=0;i<120;i++){
+    rx.strokeStyle='rgba(255,255,255,'+(0.05+Math.random()*0.10)+')';
+    rx.lineWidth=.6+Math.random()*1.4;
+    rx.beginPath();
+    var yy=Math.random()*256;
+    rx.moveTo(0,yy);
+    for(var px=0;px<=256;px+=16)rx.lineTo(px,yy+Math.sin(px*.05+i)*3.2);
+    rx.stroke();
+  }
+  rippleTex=tex(rc,3,3);
+  var ripple=new THREE.Mesh(new THREE.CircleGeometry(RAD,48),
+    new THREE.MeshBasicMaterial({map:rippleTex,transparent:true,opacity:.10,
+      depthWrite:false,fog:false}));
+  ripple.rotation.x=-Math.PI/2;ripple.position.set(cx,.07,cz);S.add(ripple);
+
+  boxes.push({x:cx,z:cz,hw:RAD+.3,hd:RAD+.3});
+}
+
+/* ------------------------------------------- 3. emissive light and neon ---- */
+function buildLights(){
+  function lamp(x,z,ry){
+    var g=new THREE.Group();
+    var post=new THREE.Mesh(new THREE.CylinderGeometry(.085,.13,4.7,8),MAT.charred);
+    post.position.y=2.35;post.castShadow=true;g.add(post);
+    var arm=new THREE.Mesh(new THREE.BoxGeometry(.9,.11,.14),MAT.charred);
+    arm.position.set(.45,4.68,0);g.add(arm);
+    var head=new THREE.Mesh(new THREE.BoxGeometry(.78,.2,.42),
+      new THREE.MeshStandardMaterial({color:sRGB(0xfff4d6),emissive:sRGB(0xffe3a4),
+        emissiveIntensity:3.6,roughness:.35,metalness:.1}));
+    head.position.set(.86,4.56,0);g.add(head);
+    var cone=new THREE.Mesh(new THREE.ConeGeometry(2.3,4.5,18,1,true),
+      new THREE.MeshBasicMaterial({color:sRGB(0xffe6b0),transparent:true,opacity:.062,
+        blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));
+    cone.position.set(.86,2.3,0);g.add(cone);
+    g.position.set(x,0,z);g.rotation.y=ry||0;S.add(g);
+    boxes.push({x:x,z:z,hw:.2,hd:.2});
+  }
+  lamp(-5,-20,.3);lamp(18,2,2.4);lamp(-16,18,-1.1);
+
+  function neon(x,y,z,ry,text,col,w){
+    var c=cv2d(512,128),k=c.getContext('2d');
+    k.clearRect(0,0,512,128);
+    k.font='bold 74px Tahoma, system-ui, sans-serif';
+    k.textAlign='center';k.textBaseline='middle';
+    k.shadowColor=col;k.shadowBlur=26;k.fillStyle=col;
+    k.fillText(text,256,66);
+    var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(w||7.2,(w||7.2)*.25),
+      new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,
+        fog:false,opacity:1,toneMapped:false,side:THREE.DoubleSide}));
+    m.position.set(x,y,z);m.rotation.y=ry||0;S.add(m);
+  }
+  neon(-27,7.6,-1.42,0,'ملعب النصر','#63e2ff');
+  neon(25,9.4,-10.9,0,'ورشة الحرامية','#ff5f9e');
+  neon(-7,6.6,-29.9,0,'قهوة','#ffd166');
+  neon(33,5.2,20.1,Math.PI,'صيدلية','#7dffa6');
+  neon(-33,5.2,15.55,0,'مخبز','#ffa24d');
+}
+
+/* --------------------------------------- 4+5+6. bloom, shafts, grading ----- */
+var GXShader={
+  uniforms:{
+    tDiffuse:{value:null},
+    uSun:{value:new THREE.Vector2(.5,.72)},
+    uSunVis:{value:0},
+    uAspect:{value:1.6},
+    uSat:{value:1.14},
+    uCon:{value:1.07},
+    uWarm:{value:new THREE.Vector3(1.035,1.0,.962)},
+    uVig:{value:.30},
+    uTime:{value:0},
+    uGrain:{value:.030}
+  },
+  vertexShader:[
+    'varying vec2 vUv;',
+    'void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}'
+  ].join('\n'),
+  fragmentShader:[
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform sampler2D tDiffuse;',
+    'uniform vec2 uSun;',
+    'uniform float uSunVis,uSat,uCon,uVig,uTime,uGrain,uAspect;',
+    'uniform vec3 uWarm;',
+    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+    'void main(){',
+    '  vec3 col=texture2D(tDiffuse,vUv).rgb;',
+    '  if(uSunVis>0.004){',
+    '    vec2 d=uSun-vUv;',
+    '    float dist=length(d);',
+    '    vec2 st=d/14.0;',
+    '    vec2 uv=vUv;',
+    '    vec3 acc=vec3(0.0);',
+    '    float tot=0.0;',
+    '    for(int i=0;i<14;i++){',
+    '      uv+=st;',
+    '      vec3 s=texture2D(tDiffuse,uv).rgb;',
+    '      float lum=dot(s,vec3(0.299,0.587,0.114));',
+    '      float k=smoothstep(0.58,0.96,lum)*exp(-float(i)*0.145);',
+    '      acc+=s*k;tot+=k;',
+    '    }',
+    '    acc/=max(tot,0.001);',
+    '    acc*=uSunVis*exp(-dist*1.25)*1.15;',
+    '    col+=acc;',
+    '  }',
+    '  float l=dot(col,vec3(0.299,0.587,0.114));',
+    '  col=mix(vec3(l),col,uSat);',
+    '  col=(col-0.5)*uCon+0.5;',
+    '  col*=uWarm;',
+    '  vec2 q=(vUv-0.5)*vec2(uAspect,1.0);',
+    '  col*=1.0-uVig*dot(q,q)*1.35;',
+    '  float g=hash(vUv*1024.0+uTime*13.0)-0.5;',
+    '  col+=g*uGrain;',
+    '  col=max(col,vec3(0.0));',
+    '  gl_FragColor=vec4(pow(col,vec3(0.4545)),1.0);',
+    '}'
+  ].join('\n')
+};
+
+function buildComposer(){
+  if(!THREE.EffectComposer||!THREE.UnrealBloomPass||!THREE.ShaderPass)return;
+  var w=Math.max(2,innerWidth),h=Math.max(2,innerHeight);
+  try{
+    composer=new THREE.EffectComposer(R);
+    if(R.capabilities.isWebGL2){composer.renderTarget1.samples=4;composer.renderTarget2.samples=4}
+    composer.addPass(new THREE.RenderPass(S,C));
+    bloom=new THREE.UnrealBloomPass(new THREE.Vector2(w*.5,h*.5),MOBILE?.42:.60,.62,.86);
+    composer.addPass(bloom);
+    gpass=new THREE.ShaderPass(GXShader);
+    gpass.renderToScreen=true;
+    composer.addPass(gpass);
+    composer.setSize(w,h);
+  }catch(e){
+    if(window.console)console.warn('GX composer',e);
+    composer=null;
+  }
+}
+
+function updateSun(){
+  sunVis=0;
+  _v.copy(C.position).addScaledVector(SUN_DIR,240);
+  _n.copy(_v).project(C);
+  if(_n.z>1)return;
+  var ux=_n.x*.5+.5, uy=_n.y*.5+.5;
+  if(ux<-.45||ux>1.45||uy<-.45||uy>1.45)return;
+  sunUV.x=ux;sunUV.y=uy;
+  var vis=1;
+  var edge=Math.min(1,Math.max(0,(1.0-Math.max(Math.abs(ux-.5),Math.abs(uy-.5))*2.0)+.25));
+  vis*=Math.max(0,Math.min(1,edge*1.6));
+  if(frameNo%6===0){
+    RCX.set(C.position,SUN_DIR);
+    RCX.far=260;
+    var hit=RCX.intersectObjects(obs,false).length>0;
+    RCX.far=Infinity;
+    updateSun.occluded=hit;
+  }
+  if(updateSun.occluded)vis*=.12;
+  sunVis=vis;
+}
+
+function render(){
+  frameNo++;
+  if(!composer||!on){R.render(S,C);return}
+  updateSun();
+  if(rippleTex){rippleTex.offset.x+=.00045;rippleTex.offset.y+=.0003}
+  gpass.uniforms.uSun.value.set(sunUV.x,sunUV.y);
+  gpass.uniforms.uSunVis.value=sunVis;
+  gpass.uniforms.uTime.value=(performance.now()%100000)/1000;
+  composer.render();
+}
+
+function resize(w,h){
+  if(!composer)return;
+  composer.setSize(w,h);
+  if(bloom)bloom.setSize(w*.5,h*.5);
+  gpass.uniforms.uAspect.value=w/h;
+}
+
+function setQuality(hi){
+  on=!!hi;
+  if(refl)refl.visible=on;
+  if(bloom)bloom.enabled=on;
+}
+
+/* ------------------------------------------------------------------ init --- */
+function init(){
+  upgradeMaterials();
+  buildPool();
+  buildLights();
+  buildComposer();
+  if(composer){gpass.uniforms.uAspect.value=innerWidth/innerHeight;setQuality(HI)}
+  else on=false;
+}
+
+return {
+  init:init,
+  render:render,
+  resize:resize,
+  setQuality:setQuality,
+  get active(){return !!composer&&on}
+};
+})();
+try{GX.init()}catch(e){if(window.console)console.warn('GX init failed',e)}
+
+</script>
+<script>
 /* ================= audio ================= */
 let AC=null,NB=null,CV=null,SFXG=null,MUSG=null,musicOn=false;
 function audio(){
@@ -2416,7 +3924,7 @@ function loop(ts){
   }
 
   vmTick(dt);updCompass();
-  R.render(S,C);
+  if(window.GX)GX.render();else R.render(S,C);
   radarT+=dt;
   if(radarT>.1&&running){radarT=0;drawRadar()}
 }
@@ -2697,7 +4205,8 @@ function renderUp(){
 function applyQuality(){
   const hi=St.cfg.q==='high';
   R.shadowMap.enabled=hi;sun.castShadow=hi;
-  R.setPixelRatio(hi?Math.min(devicePixelRatio||1,2):1);
+  R.setPixelRatio(hi?Math.min(devicePixelRatio||1,MOBILE?1.5:2):1);
+  if(window.GX)GX.setQuality(hi);
   S.traverse(function(o){if(o.material){if(Array.isArray(o.material))o.material.forEach(function(m){m.needsUpdate=true});else o.material.needsUpdate=true}});
   rs();
 }
